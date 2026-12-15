@@ -114,16 +114,31 @@ const Hero = ({ onNotify }) => {
     };
     resize();
 
-    const motes = Array.from({ length: 48 }, (_, i) => {
-      const r = 1.25 + Math.random() * 0.68;
+    const motes = Array.from({ length: 64 }, (_, i) => {
+      const r = 1.48 + Math.random() * 0.72;
       const th = Math.random() * Math.PI * 2;
       const ph = Math.acos(2 * Math.random() - 1);
       return {
         v: [r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)],
         emerald: i % 3 !== 0,
-        size: 1.6 + Math.random() * 1.4,
+        size: 1.8 + Math.random() * 1.5,
       };
     });
+
+    // Subtle rotating 3D crystal wireframe halo behind the portrait
+    const haloVerts = [
+      [0, 1.98, 0],
+      [0, -1.98, 0],
+      [1.98, 0, 0],
+      [-1.98, 0, 0],
+      [0, 0, 1.98],
+      [0, 0, -1.98],
+    ];
+    const haloEdges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2],
+    ];
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const onMove = (e) => {
@@ -156,15 +171,37 @@ const Hero = ({ onNotify }) => {
         const z1 = v[0] * syr + v[2] * cyr;
         const y2 = v[1] * cxr - z1 * sxr;
         const z2 = v[1] * sxr + z1 * cxr;
-        const scale = Math.min(width, height) * 0.85 / (4.1 - z2);
+        const scale = (Math.min(width, height) * 0.96) / (4.35 - z2);
         return { x: cx + x1 * scale, y: cy - y2 * scale, z: z2 };
       };
 
-      // Three sculptural 3D orbital rings surrounding the portrait
+      // Ambient emerald radial aura behind the portrait
+      const aura = ctx.createRadialGradient(cx, cy, 40, cx, cy, Math.min(width, height) * 0.48);
+      aura.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+      aura.addColorStop(0.55, 'rgba(217, 119, 54, 0.08)');
+      aura.addColorStop(1, 'rgba(8, 11, 10, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, width, height);
+
+      // Rotating 3D octahedron prism wireframe extending around the portrait
+      const projectedHalo = haloVerts.map(project);
+      ctx.lineWidth = 1.1;
+      haloEdges.forEach(([a, b]) => {
+        const pa = projectedHalo[a];
+        const pb = projectedHalo[b];
+        const depth = ((pa.z + pb.z) / 2 + 2) / 4;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${(0.14 + depth * 0.26).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
+        ctx.stroke();
+      });
+
+      // Three sculptural 3D orbital rings visibly framing the portrait
       const rings = [
-        { rad: 1.54, tiltX: 0.55, stroke: 'rgba(16, 185, 129, 0.42)', lineWidth: 1.35 },
-        { rad: 1.76, tiltX: -0.68, stroke: 'rgba(217, 119, 54, 0.30)', lineWidth: 1.15 },
-        { rad: 1.94, tiltX: 0.22, stroke: 'rgba(243, 242, 236, 0.12)', lineWidth: 0.9 },
+        { rad: 1.72, tiltX: 0.52, stroke: 'rgba(16, 185, 129, 0.62)', lineWidth: 1.6 },
+        { rad: 1.94, tiltX: -0.66, stroke: 'rgba(217, 119, 54, 0.46)', lineWidth: 1.35 },
+        { rad: 2.12, tiltX: 0.2, stroke: 'rgba(243, 242, 236, 0.22)', lineWidth: 1.05 },
       ];
 
       rings.forEach((ring) => {

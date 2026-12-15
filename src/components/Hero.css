@@ -152,15 +152,19 @@
 .hero-right {
   position: relative;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
+  min-height: 460px;
 }
 
 .portrait-orbit-canvas {
   position: absolute;
-  inset: -4.25rem;
-  width: calc(100% + 8.5rem);
-  height: calc(100% + 8.5rem);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 520px;
+  height: 520px;
+  max-width: 115vw;
   pointer-events: none;
   z-index: 0;
 }
@@ -169,13 +173,13 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 375px;
-  height: 455px;
-  border-radius: 26px;
+  max-width: 280px;
+  height: 315px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(16, 185, 129, 0.34);
-  box-shadow: 0 32px 85px rgba(0, 0, 0, 0.78), 0 0 65px rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78), 0 0 55px rgba(16, 185, 129, 0.2);
   cursor: pointer;
 }
 
@@ -190,13 +194,11 @@
 .portrait-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(8, 11, 10, 0.28) 0%,
-    transparent 24%,
-    transparent 62%,
-    rgba(8, 11, 10, 0.92) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(8, 11, 10, 0.28) 0%,
+      transparent 24%,
+      transparent 62%,
+      rgba(8, 11, 10, 0.92) 100%);
   pointer-events: none;
 }
 
@@ -354,6 +356,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -362,15 +365,24 @@
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 2.25rem;
   }
+
   .hero-right {
     justify-content: center;
+    min-height: 410px;
   }
+
+  .portrait-orbit-canvas {
+    width: 440px;
+    height: 440px;
+  }
+
   .portrait-slab {
-    max-width: 340px;
-    height: 415px;
+    max-width: 265px;
+    height: 295px;
   }
+
   .hero-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -380,10 +392,18 @@
   .hero-section {
     padding-top: 6rem;
   }
+
   .hero-inner {
     padding: 0 1.25rem;
   }
+
+  .portrait-orbit-canvas {
+    width: 360px;
+    height: 360px;
+  }
+
   .portrait-slab {
-    height: 385px;
+    max-width: 245px;
+    height: 275px;
   }
 }
