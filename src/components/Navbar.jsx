@@ -1,30 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Menu, X, Command, ArrowUpRight } from 'lucide-react';
 import './Navbar.css';
 
-const Navbar = () => {
+const RESUME_URL = 'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
+
+const NAV_LINKS = [
+  { name: 'About', href: '#about' },
+  { name: 'Stack', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Research', href: '#research' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Education', href: '#education' },
+  { name: 'Contact', href: '#contact' },
+];
+
+const Navbar = ({ onOpenPalette }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    
-    // Setup observer for active nav links
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, { threshold: 0.3, rootMargin: '-10% 0px -50% 0px' });
+    const handleScroll = () => setIsScrolled(window.scrollY > 36);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
-    document.querySelectorAll('section[id]').forEach(section => {
-      observer.observe(section);
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.25, rootMargin: '-12% 0px -55% 0px' }
+    );
+
+    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -32,63 +42,97 @@ const Navbar = () => {
     };
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled glass-panel' : ''}`}>
-      <div className="nav-content">
-        <a href="#" className="nav-logo">
-          KG
+    <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="nav-inner">
+        <a href="#hero" className="nav-brand">
+          <span className="nav-wordmark">
+            Khanak<span className="nav-dot">.</span>
+          </span>
+          <span className="nav-pill desktop-status">
+            <span className="status-dot" />
+            SRMIST &apos;29 · AI/ML Lead
+          </span>
         </a>
-        
-        <div className="nav-links desktop-only">
-          {navLinks.map((link) => {
-            const sectionId = link.href.replace('#', '');
+
+        <nav className="nav-links desktop-only" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const sectionId = link.href.slice(1);
             return (
-              <a 
-                key={link.name} 
-                href={link.href} 
+              <a
+                key={link.name}
+                href={link.href}
                 className={`nav-link ${activeSection === sectionId ? 'active' : ''}`}
               >
                 {link.name}
               </a>
             );
           })}
-          <a href="#contact" className="btn btn-outline nav-cta">Hire Me</a>
+        </nav>
+
+        <div className="nav-actions desktop-only">
+          <button
+            type="button"
+            className="nav-cmd-btn"
+            onClick={onOpenPalette}
+            aria-label="Open command palette"
+            title="Command Palette (Ctrl+K)"
+          >
+            <Command size={14} />
+            <span>K</span>
+          </button>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-emerald nav-resume-btn"
+          >
+            Resume <ArrowUpRight size={15} />
+          </a>
         </div>
 
-        <button 
-          className="mobile-menu-btn mobile-only"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="mobile-controls mobile-only">
+          <button
+            type="button"
+            className="nav-cmd-btn"
+            onClick={onOpenPalette}
+            aria-label="Open command palette"
+          >
+            <Command size={14} />
+          </button>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
-        {navLinks.map((link) => (
-          <a 
-            key={link.name} 
-            href={link.href} 
-            className="mobile-link"
+      <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
+        {NAV_LINKS.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            className={`mobile-link ${activeSection === link.href.slice(1) ? 'active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
           >
             {link.name}
           </a>
         ))}
-        <a href="#contact" className="btn btn-outline mobile-cta" onClick={() => setMobileMenuOpen(false)}>
-          Hire Me
+        <a
+          href={RESUME_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="btn btn-emerald mobile-resume"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          View Resume <ArrowUpRight size={15} />
         </a>
       </div>
-    </nav>
+    </header>
   );
 };
 

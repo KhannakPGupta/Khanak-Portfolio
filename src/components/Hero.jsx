@@ -1,98 +1,373 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, Download, Brain, Database, Code, Terminal, GraduationCap, Code2, Sparkles } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaPython, FaReact, FaNodeJs } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, Download, Copy, Check } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
+import Tilt3D from './Tilt3D';
 import './Hero.css';
 
-const Hero = () => {
+const RESUME_URL = 'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
+
+const GREETINGS = [
+  { text: "Hello, I'm", lang: 'EN' },
+  { text: 'नमस्ते, मैं हूँ', lang: 'HI' },
+  { text: 'Hallo, ich bin', lang: 'DE' },
+  { text: 'Hola, soy', lang: 'ES' },
+];
+
+const PORTRAIT_BADGES = [
+  { text: 'AI/ML Lead · SRM Insider', accent: 'emerald' },
+  { text: '9.88 CGPA · SRMIST CSE ’29', accent: 'copper' },
+  { text: 'UROP · Federated Health AI', accent: 'emerald' },
+  { text: 'Corporate · SRM Placfv’s', accent: 'copper' },
+];
+
+const HERO_STATS = [
+  { value: '9.88', label: 'CGPA @ SRMIST' },
+  { value: 'R² 0.97', label: 'Peak ML Forecast' },
+  { value: '180+', label: 'LeetCode Solved' },
+  { value: 'AI Lead', label: 'Promoted Aug ’26' },
+];
+
+const MARQUEE_ITEMS = [
+  'XGBoost & SHAP',
+  'PyTorch & Federated AI',
+  'Gemini 2.0 Vision',
+  'FastAPI & React',
+  'OpenCV & PaddleOCR',
+  'RAG & ChromaDB',
+  'TinyML Edge Health',
+  'SQLite FTS5',
+];
+
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·';
+
+const Hero = ({ onNotify }) => {
+  const [greetIdx, setGreetIdx] = useState(0);
+  const [displayGreet, setDisplayGreet] = useState(GREETINGS[0].text);
+  const [badgeIdx, setBadgeIdx] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const orbitCanvasRef = useRef(null);
+
+  // Kinetic scramble animation whenever greetIdx changes
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      const x = (window.innerWidth - e.pageX * 2) / 250;
-      const y = (window.innerHeight - e.pageY * 2) / 250;
-      document.documentElement.style.setProperty('--mouseX', `${x}deg`);
-      document.documentElement.style.setProperty('--mouseY', `${-y}deg`);
+    const target = GREETINGS[greetIdx].text;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return undefined;
+
+    let frame = 0;
+    const total = 15;
+    let rafId = null;
+
+    const step = () => {
+      frame += 1;
+      const revealed = Math.floor((frame / total) * target.length);
+      let next = '';
+      for (let i = 0; i < target.length; i += 1) {
+        if (i < revealed || target[i] === ' ') {
+          next += target[i];
+        } else {
+          next += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+      }
+      setDisplayGreet(next);
+      if (frame < total) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setDisplayGreet(target);
+      }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    rafId = requestAnimationFrame(step);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [greetIdx]);
+
+  // Gentle auto-cycle of 4-language greeting
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setGreetIdx((prev) => (prev + 1) % GREETINGS.length);
+    }, 3600);
+    return () => clearInterval(timer);
   }, []);
 
+  // Unboxed 3D Orbital Prism Rings & Constellation Motes behind the portrait
+  useEffect(() => {
+    const canvas = orbitCanvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 460;
+    let height = 520;
+    let rafId = null;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth || 460;
+      height = canvas.clientHeight || 520;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const motes = Array.from({ length: 48 }, (_, i) => {
+      const r = 1.25 + Math.random() * 0.68;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      return {
+        v: [r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)],
+        emerald: i % 3 !== 0,
+        size: 1.6 + Math.random() * 1.4,
+      };
+    });
+
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const onMove = (e) => {
+      pointer.tx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      pointer.ty = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+
+    let t = 0;
+
+    const draw = () => {
+      t += reduceMotion ? 0 : 0.011;
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height / 2;
+      const ry = t * 0.62 + pointer.x * 0.42;
+      const rx = 0.36 + pointer.y * 0.24;
+
+      const project = (v) => {
+        const cyr = Math.cos(ry);
+        const syr = Math.sin(ry);
+        const cxr = Math.cos(rx);
+        const sxr = Math.sin(rx);
+        const x1 = v[0] * cyr - v[2] * syr;
+        const z1 = v[0] * syr + v[2] * cyr;
+        const y2 = v[1] * cxr - z1 * sxr;
+        const z2 = v[1] * sxr + z1 * cxr;
+        const scale = Math.min(width, height) * 0.85 / (4.1 - z2);
+        return { x: cx + x1 * scale, y: cy - y2 * scale, z: z2 };
+      };
+
+      // Three sculptural 3D orbital rings surrounding the portrait
+      const rings = [
+        { rad: 1.54, tiltX: 0.55, stroke: 'rgba(16, 185, 129, 0.42)', lineWidth: 1.35 },
+        { rad: 1.76, tiltX: -0.68, stroke: 'rgba(217, 119, 54, 0.30)', lineWidth: 1.15 },
+        { rad: 1.94, tiltX: 0.22, stroke: 'rgba(243, 242, 236, 0.12)', lineWidth: 0.9 },
+      ];
+
+      rings.forEach((ring) => {
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.12; a += 0.12) {
+          const x = Math.cos(a) * ring.rad;
+          const y = Math.sin(a) * ring.rad * Math.sin(ring.tiltX);
+          const z = Math.sin(a) * ring.rad * Math.cos(ring.tiltX);
+          const pt = project([x, y, z]);
+          if (a === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = ring.stroke;
+        ctx.lineWidth = ring.lineWidth;
+        ctx.stroke();
+      });
+
+      motes.forEach((m) => {
+        const pt = project(m.v);
+        const alpha = Math.max(0.14, Math.min(0.88, (pt.z + 2) / 3.8));
+        ctx.fillStyle = m.emerald
+          ? `rgba(16, 185, 129, ${alpha.toFixed(2)})`
+          : `rgba(217, 119, 54, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, m.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (!reduceMotion) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    draw();
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+    };
+  }, []);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText('kg2878@srmist.edu.in');
+    setCopiedEmail(true);
+    onNotify?.('Copied email: kg2878@srmist.edu.in');
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  const currentBadge = PORTRAIT_BADGES[badgeIdx];
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const visibleGreeting = prefersReduced ? GREETINGS[greetIdx].text : displayGreet;
+
   return (
-    <section id="hero" className="hero-section section">
-      <div className="hero-content">
-        <p className="hero-greeting">Hi, my name is</p>
-        <h1 className="hero-name">Khanak Gupta</h1>
-        <h2 className="hero-title gradient-text">I build intelligent systems.</h2>
-        <p className="hero-description">
-          I'm an AI/ML Engineer and CS Student passionate about creating immersive web experiences, 
-          optimizing machine learning pipelines, and building scalable applications.
-        </p>
-        
-        <div className="hero-quick-facts">
-          <div className="fact-chip">
-            <GraduationCap size={16} className="fact-icon" />
-            <span>CSE @ SRM IST</span>
+    <section id="hero" className="hero-section">
+      <div className="hero-inner">
+        <div className="hero-grid">
+          {/* LEFT COLUMN: 4-Language Kinetic Greeting + Editorial Narrative + CTAs */}
+          <div className="hero-left">
+            <div className="hero-greeting-row">
+              <button
+                type="button"
+                className="lang-pill"
+                onClick={() => setGreetIdx((prev) => (prev + 1) % GREETINGS.length)}
+                title="Click to cycle greeting language"
+              >
+                <span className="lang-text">{visibleGreeting}</span>
+                <span className="lang-code">{GREETINGS[greetIdx].lang}</span>
+              </button>
+              <span className="lang-legend">EN · HI · DE · ES</span>
+            </div>
+
+            <h1 className="hero-name">Khanak Gupta</h1>
+
+            <p className="hero-tagline">
+              Engineering <span className="tag-bright">explainable</span>,{' '}
+              <span className="tag-emerald">multimodal</span> &amp;{' '}
+              <span className="tag-copper">edge-resilient</span> AI systems.
+            </p>
+
+            <p className="hero-bio">
+              Computer Science Engineering student at <strong>SRMIST</strong> (9.88 CGPA),{' '}
+              <strong>AI/ML Lead</strong> at SRM Insider Community, UROP researcher in
+              privacy-preserving on-device health AI, and Corporate Member at{' '}
+              <strong>SRM Placfv&apos;s</strong>.
+            </p>
+
+            <div className="hero-cta-row">
+              <a href="#projects" className="btn btn-primary">
+                Explore 3D Projects <ArrowDownRight size={17} />
+              </a>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline"
+              >
+                Resume <Download size={16} />
+              </a>
+              <button type="button" className="btn btn-outline" onClick={handleCopyEmail}>
+                {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
+                {copiedEmail ? 'Copied' : 'Email'}
+              </button>
+            </div>
+
+            <div className="hero-socials-row">
+              <a
+                href="https://github.com/KhannakPGupta"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+                aria-label="GitHub"
+              >
+                <FaGithub size={17} /> <span>GitHub</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/khannakpgupta"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin size={17} /> <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://leetcode.com/u/KhannakPGupta"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+                aria-label="LeetCode"
+              >
+                <SiLeetcode size={16} /> <span>LeetCode · 180+</span>
+              </a>
+            </div>
           </div>
-          <div className="fact-chip">
-            <Sparkles size={16} className="fact-icon" />
-            <span>Currently Learning GenAI</span>
-          </div>
-          <div className="fact-chip">
-            <Code2 size={16} className="fact-icon" />
-            <span>Open to Internships</span>
+
+          {/* RIGHT COLUMN: Prominent 3D-Tilting Portrait Slab + Unboxed 3D Orbital Rings */}
+          <div className="hero-right">
+            <canvas
+              ref={orbitCanvasRef}
+              className="portrait-orbit-canvas"
+              aria-hidden="true"
+            />
+
+            <Tilt3D
+              maxTilt={11}
+              glareColor="rgba(16, 185, 129, 0.24)"
+              onClick={() => setBadgeIdx((prev) => (prev + 1) % PORTRAIT_BADGES.length)}
+              className="portrait-slab"
+            >
+              <img
+                src="/profile.jpg"
+                alt="Khanak Gupta"
+                className="portrait-photo"
+              />
+              <div className="portrait-vignette" aria-hidden="true" />
+
+              <div className="portrait-top-chip">
+                <span className="portrait-live-dot" />
+                <span>Chennai · Open to Internships</span>
+              </div>
+
+              <div className="portrait-bottom-badge">
+                <span className="badge-left">
+                  <span
+                    className={`badge-dot ${
+                      currentBadge.accent === 'copper' ? 'copper' : 'emerald'
+                    }`}
+                  />
+                  <span>{currentBadge.text}</span>
+                </span>
+                <span className="badge-hint">tap ↻</span>
+              </div>
+            </Tilt3D>
           </div>
         </div>
-        <div className="hero-cta-group">
-          <a href="#projects" className="btn btn-primary">
-            View My Work <ArrowRight size={18} />
-          </a>
-          <a href="https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing" className="btn btn-outline" target="_blank" rel="noreferrer">
-            Download Resume <Download size={18} />
-          </a>
-          <div className="hero-socials">
-            <a href="https://github.com/KhannakPGupta" target="_blank" rel="noreferrer" className="social-btn" aria-label="GitHub">
-              <FaGithub size={22} />
-            </a>
-            <a href="https://linkedin.com/in/khannakpgupta" target="_blank" rel="noreferrer" className="social-btn" aria-label="LinkedIn">
-              <FaLinkedin size={22} />
-            </a>
-          </div>
+
+        {/* 3D-TILTING PROOF METRIC SLABS */}
+        <div className="hero-stats-grid">
+          {HERO_STATS.map((stat) => (
+            <Tilt3D key={stat.label} maxTilt={7} className="slab hero-stat-card">
+              <div className="hero-stat-value">{stat.value}</div>
+              <div className="hero-stat-label">{stat.label}</div>
+            </Tilt3D>
+          ))}
         </div>
       </div>
-      
-      <div className="hero-graphics animate-fade-in">
-        <div className="tech-cloud">
-          <div className="tech-chip chip-1">
-            <FaPython size={24} />
-            <span>Python</span>
-          </div>
-          <div className="tech-chip chip-2">
-            <Brain size={24} />
-            <span>Machine Learning</span>
-          </div>
-          <div className="tech-chip chip-3">
-            <FaReact size={24} />
-            <span>React</span>
-          </div>
-          <div className="tech-chip chip-4">
-            <Database size={24} />
-            <span>Data Science</span>
-          </div>
-          <div className="tech-chip chip-5">
-            <FaNodeJs size={24} />
-            <span>Node.js</span>
-          </div>
-          <div className="tech-chip chip-6">
-            <Terminal size={24} />
-            <span>FastAPI</span>
-          </div>
-          
-          <div className="profile-center">
-            <div className="orbit-ring ring-1"></div>
-            <div className="orbit-ring ring-2"></div>
-            <div className="orbit-ring ring-3"></div>
-            <div className="center-glow"></div>
-            <img src="/profile.png" alt="Khanak Gupta" className="profile-img" />
-          </div>
+
+      {/* KINETIC EDITORIAL TECH MARQUEE */}
+      <div className="hero-marquee" aria-hidden="true">
+        <div className="hero-marquee-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="hero-marquee-group">
+              {MARQUEE_ITEMS.map((item, idx) => (
+                <span key={`${dup}-${item}`} className="hero-marquee-item">
+                  <span>{item}</span>
+                  <span className={idx % 2 === 0 ? 'm-dot-emerald' : 'm-dot-copper'}>✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

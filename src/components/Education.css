@@ -1,202 +1,170 @@
-.education-section {
-  display: flex;
-  flex-direction: column;
-}
-
-.education-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2rem 2.5rem;
-  background: rgba(15, 15, 19, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  overflow: hidden;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  margin-top: 0.5rem;
-}
-
-.education-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-}
-
-.education-glow {
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 50%;
-  height: 200%;
-  background: radial-gradient(circle at 50% 50%, rgba(157, 78, 221, 0.05) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.education-card:hover .education-glow {
-  opacity: 1;
-}
-
-.edu-content {
+.edu-stack {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  position: relative;
-  z-index: 2;
-  flex: 1;
 }
 
-.edu-header {
+.edu-primary-slab {
+  padding: 2rem 2.25rem;
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  justify-content: space-between;
+  gap: 2rem;
+  border-color: rgba(16, 185, 129, 0.25);
 }
 
-.edu-icon-wrapper {
+.edu-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.edu-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--emerald-bright);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  color: var(--text-main);
-  transition: all 0.4s ease;
   flex-shrink: 0;
 }
 
-.edu-icon-wrapper svg {
-  width: 24px;
-  height: 24px;
-}
-
-.education-card:hover .edu-icon-wrapper {
-  background: rgba(255, 255, 255, 0.08);
-  transform: scale(1.05);
-}
-
-.edu-title-group {
+.edu-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .edu-degree {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
   color: var(--text-main);
-  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.edu-university {
-  font-size: 0.95rem;
+.edu-school {
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--text-muted);
 }
 
-.edu-details {
+.edu-meta-list {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.edu-meta-list span {
+  display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
 }
 
-.edu-detail-item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text-darker);
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
-.edu-detail-icon {
-  color: var(--text-muted);
-}
-
-.edu-stats {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-left: 2rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.grade-badge {
+.edu-cgpa-box {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.85rem 1.35rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  transition: all 0.4s ease;
+  padding: 0.95rem 1.45rem;
+  border-radius: 14px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-emerald);
+  flex-shrink: 0;
 }
 
-.education-card:hover .grade-badge {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+.cgpa-icon {
+  color: var(--copper);
 }
 
-.grade-icon {
-  color: var(--accent-purple);
+.cgpa-label {
+  color: var(--text-muted);
+  font-size: 0.68rem;
 }
 
-.grade-info {
+.cgpa-value {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--emerald-bright);
+  line-height: 1.1;
+}
+
+.edu-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.edu-mini-slab {
+  padding: 1.4rem 1.5rem;
   display: flex;
   flex-direction: column;
+  gap: 0.45rem;
 }
 
-.grade-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  font-weight: 600;
+.cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.grade-value {
-  font-size: 1.55rem;
-  font-weight: 700;
+.edu-mini-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--emerald);
+  font-size: 0.7rem;
+}
+
+.cert-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(217, 119, 54, 0.13);
+  color: var(--copper);
+}
+
+.edu-mini-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 400;
   color: var(--text-main);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-@media (max-width: 992px) {
-  .education-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.75rem;
-    padding: 1.75rem;
-  }
-  
-  .edu-stats {
-    width: 100%;
-    padding-left: 0;
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 1.25rem;
-    justify-content: flex-start;
-  }
+.edu-mini-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
-@media (max-width: 600px) {
-  .edu-header {
+.edu-mini-foot {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 960px) {
+  .edu-primary-slab {
     flex-direction: column;
     align-items: flex-start;
   }
-  
-  .edu-details {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
+  .edu-secondary-grid {
+    grid-template-columns: 1fr;
   }
 }

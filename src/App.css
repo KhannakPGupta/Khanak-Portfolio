@@ -1,6 +1,13 @@
-/* App specific styles, most styles are in index.css */
 .app-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  isolation: isolate;
+}
+
+.app-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
 }
