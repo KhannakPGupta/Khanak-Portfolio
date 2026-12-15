@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, Download, Copy, Check } from 'lucide-react';
+import { ArrowDownRight, Download, Copy, Check, Globe2 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import Tilt3D from './Tilt3D';
@@ -8,17 +8,10 @@ import './Hero.css';
 const RESUME_URL = 'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
 
 const GREETINGS = [
-  { text: "Hello, I'm", lang: 'EN' },
-  { text: 'नमस्ते, मैं हूँ', lang: 'HI' },
-  { text: 'Hallo, ich bin', lang: 'DE' },
-  { text: 'Hola, soy', lang: 'ES' },
-];
-
-const PORTRAIT_BADGES = [
-  { text: 'AI/ML Lead · SRM Insider', accent: 'emerald' },
-  { text: '9.88 CGPA · SRMIST CSE ’29', accent: 'copper' },
-  { text: 'UROP · Federated Health AI', accent: 'emerald' },
-  { text: 'Corporate · SRM Placfv’s', accent: 'copper' },
+  { text: "Hello, I'm", lang: 'EN', full: 'English' },
+  { text: 'नमस्ते, मैं हूँ', lang: 'HI', full: 'Hindi' },
+  { text: 'Hallo, ich bin', lang: 'DE', full: 'German' },
+  { text: 'Hola, soy', lang: 'ES', full: 'Spanish' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -37,7 +30,6 @@ const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 const Hero = ({ onNotify }) => {
   const [greetIdx, setGreetIdx] = useState(0);
   const [displayGreet, setDisplayGreet] = useState(GREETINGS[0].text);
-  const [badgeIdx, setBadgeIdx] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const orbitCanvasRef = useRef(null);
@@ -244,37 +236,48 @@ const Hero = ({ onNotify }) => {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const currentBadge = PORTRAIT_BADGES[badgeIdx];
   const prefersReduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const visibleGreeting = prefersReduced ? GREETINGS[greetIdx].text : displayGreet;
+  const activeLanguage = GREETINGS[greetIdx];
 
   return (
     <section id="hero" className="hero-section">
       <div className="hero-inner">
         <div className="hero-grid">
-          {/* LEFT COLUMN: 4-Language Kinetic Greeting + Editorial Narrative + CTAs */}
+          {/* LEFT COLUMN: Clear 4-Language Greeting + Sculptural Name + Human-Centric Tagline */}
           <div className="hero-left">
-            <div className="hero-greeting-row">
-              <button
-                type="button"
-                className="lang-pill"
-                onClick={() => setGreetIdx((prev) => (prev + 1) % GREETINGS.length)}
-                title="Click to cycle greeting language"
-              >
+            <div className="hero-lang-bar" aria-label="Greeting in 4 languages I speak">
+              <div className="lang-greeting-live">
+                <Globe2 size={14} className="lang-globe" />
                 <span className="lang-text">{visibleGreeting}</span>
-                <span className="lang-code">{GREETINGS[greetIdx].lang}</span>
-              </button>
-              <span className="lang-legend">EN · HI · DE · ES</span>
+              </div>
+              <div className="lang-switcher" role="tablist" aria-label="Switch greeting language">
+                {GREETINGS.map((g, idx) => (
+                  <button
+                    key={g.lang}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === greetIdx}
+                    title={`Greet in ${g.full}`}
+                    className={`lang-tab ${idx === greetIdx ? 'active' : ''}`}
+                    onClick={() => setGreetIdx(idx)}
+                  >
+                    {g.lang}
+                  </button>
+                ))}
+              </div>
+              <span className="lang-hint">I speak {activeLanguage.full} (4 langs)</span>
             </div>
 
-            <h1 className="hero-name">Khanak Gupta</h1>
+            <h1 className="hero-name">
+              Khanak <span className="hero-name-accent">Gupta</span>
+            </h1>
 
             <p className="hero-tagline">
-              Engineering <span className="tag-bright">explainable</span>,{' '}
-              <span className="tag-emerald">multimodal</span> &amp;{' '}
-              <span className="tag-copper">edge-resilient</span> AI systems.
+              Designing <span className="tag-emerald">human-centric AI</span> that listens,
+              explains, and <span className="tag-copper">protects</span>.
             </p>
 
             <p className="hero-bio">
@@ -331,7 +334,7 @@ const Hero = ({ onNotify }) => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Prominent 3D-Tilting Portrait Slab + Unboxed 3D Orbital Rings */}
+          {/* RIGHT COLUMN: Unobstructed Architectural 3D Portrait + Orbital Halo + Pedestal Caption */}
           <div className="hero-right">
             <canvas
               ref={orbitCanvasRef}
@@ -339,36 +342,33 @@ const Hero = ({ onNotify }) => {
               aria-hidden="true"
             />
 
-            <Tilt3D
-              maxTilt={11}
-              glareColor="rgba(16, 185, 129, 0.24)"
-              onClick={() => setBadgeIdx((prev) => (prev + 1) % PORTRAIT_BADGES.length)}
-              className="portrait-slab"
-            >
-              <img
-                src="/profile.jpg"
-                alt="Khanak Gupta"
-                className="portrait-photo"
-              />
-              <div className="portrait-vignette" aria-hidden="true" />
+            <div className="portrait-assembly">
+              <Tilt3D
+                maxTilt={10}
+                glareColor="rgba(16, 185, 129, 0.22)"
+                className="portrait-slab"
+              >
+                <span className="frame-tick tl" aria-hidden="true" />
+                <span className="frame-tick tr" aria-hidden="true" />
+                <span className="frame-tick bl" aria-hidden="true" />
+                <span className="frame-tick br" aria-hidden="true" />
+                <img
+                  src="/profile.jpg"
+                  alt="Khanak Gupta"
+                  className="portrait-photo"
+                />
+                <div className="portrait-vignette" aria-hidden="true" />
+              </Tilt3D>
 
-              <div className="portrait-top-chip">
-                <span className="portrait-live-dot" />
-                <span>Chennai · Open to Internships</span>
-              </div>
-
-              <div className="portrait-bottom-badge">
-                <span className="badge-left">
-                  <span
-                    className={`badge-dot ${
-                      currentBadge.accent === 'copper' ? 'copper' : 'emerald'
-                    }`}
-                  />
-                  <span>{currentBadge.text}</span>
+              {/* Minimal external architectural pedestal caption (keeps photo 100% unobstructed) */}
+              <div className="portrait-pedestal">
+                <span className="pedestal-status">
+                  <span className="portrait-live-dot" />
+                  Chennai · Open to Internships
                 </span>
-                <span className="badge-hint">tap ↻</span>
+                <span className="pedestal-meta">AI/ML · UROP</span>
               </div>
-            </Tilt3D>
+            </div>
           </div>
         </div>
       </div>
