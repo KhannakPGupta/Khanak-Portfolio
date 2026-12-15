@@ -17,7 +17,7 @@ import './App.css';
 
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [companionMode, setCompanionMode] = useState('figurine');
+  const [companionVisible, setCompanionVisible] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
@@ -75,16 +75,10 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const cycleCompanion = useCallback(() => {
-    setCompanionMode((prev) => {
-      const next = prev === 'figurine' ? 'butterfly' : prev === 'butterfly' ? 'hidden' : 'figurine';
-      notify(
-        next === 'figurine'
-          ? 'Companion: Mini-Khanak Figurine'
-          : next === 'butterfly'
-          ? 'Companion: Origami Butterfly'
-          : 'Companion hidden'
-      );
+  const toggleCompanion = useCallback(() => {
+    setCompanionVisible((prev) => {
+      const next = !prev;
+      notify(next ? 'Mini-Khanak summoned' : 'Mini-Khanak hidden');
       return next;
     });
   }, [notify]);
@@ -115,13 +109,13 @@ function App() {
 
       <Footer onOpenPalette={() => setPaletteOpen(true)} />
 
-      <Companion mode={companionMode} onChangeMode={setCompanionMode} />
+      <Companion visible={companionVisible} onToggleVisible={setCompanionVisible} />
 
       {paletteOpen && (
         <CommandPalette
           onClose={() => setPaletteOpen(false)}
           onSelectProject={(idx) => projectsRef.current?.focusProject(idx)}
-          onCycleCompanion={cycleCompanion}
+          onToggleCompanion={toggleCompanion}
           onNotify={notify}
         />
       )}

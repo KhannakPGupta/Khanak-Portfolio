@@ -1,54 +1,61 @@
 import { useEffect, useState } from 'react';
-import { X, RefreshCw } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
 import './Companion.css';
 
 const SECTION_FACTS = {
   hero: [
-    'Hi! Tap the greeting pill in the hero—I speak English, Hindi, German & Spanish!',
-    '9.88 CGPA at SRMIST & recently promoted to AI/ML Lead at SRM Insider.',
+    'Hi! I speak 4 languages — try clicking EN, HI, DE, or ES in the greeting above!',
+    'I’m holding my little glowing glass-box cube — click me anytime for more fun facts!',
   ],
   about: [
-    'In school, I led the Environment Club and built a recycled butterfly garden with Swechha NGO.',
-    'Youngest speaker at an ICSE panel on sustainability in schools!',
+    'In school, I was elected Environment Club Head for 2 years and built a recycled butterfly garden with Swechha NGO.',
+    'Fun fact: I was the youngest speaker at an ICSE panel on sustainability in schools!',
   ],
   skills: [
-    'Python & XGBoost daily, plus 180+ LeetCode problems solved in C++ & Python.',
-    'From PyTorch TinyML to FastAPI + React—full-stack AI end to end.',
+    'Python & XGBoost daily, backed by 180+ LeetCode problems solved and a 9.88 CGPA.',
+    'I love bridging research & engineering — from PyTorch TinyML to FastAPI and React.',
   ],
   projects: [
-    'Spin the 3D carousel and drag the sliders inside the front card—every demo is live!',
-    "The Last CEO won 'Best Project' & 'Best Team Lead' across 30+ builders.",
+    'Spin the 3D ring and play with the live sliders inside the front card — every project is interactive!',
+    "The Last CEO won 'Best Project' & 'Best Team Lead' across 30+ builders, holding Rank #1 in every phase.",
   ],
   research: [
-    'My UROP Health Companion runs privacy-first on-device AI—0 KB raw biometrics sent to the cloud.',
-    'Try sliding the AQI & heart-rate sensors in the Research simulator!',
+    'My UROP Health Companion runs on-device Federated Learning — 0 KB of raw biometrics ever leave the phone.',
+    'Try sliding the AQI & heart-rate sensors here to watch the early-warning strain score react!',
   ],
   experience: [
-    "Promoted from AI/ML Member to Lead at SRM Insider, and joined SRM Placfv's Corporate team in Oct '26!",
-    'Also a member of Rewriting The Code (RTC), a global community of women in tech.',
+    "Promoted from AI/ML Member to AI/ML Lead at SRM Insider in 4 months, and joined SRM Placfv's Corporate team!",
+    'I’m also a selected member of Rewriting The Code (RTC), a global community of early-career women in tech.',
   ],
   education: [
-    'Maintaining a 9.88 CGPA in B.Tech CSE at SRMIST Kattankulathur.',
-    'Completed the DeepLearning.AI & Stanford Machine Learning Specialization.',
+    'Maintaining a 9.88 CGPA in B.Tech CSE at SRMIST Kattankulathur (Class of 2029).',
+    'Completed the DeepLearning.AI & Stanford University Machine Learning Specialization.',
   ],
   contact: [
-    'Click Copy Email to grab kg2878@srmist.edu.in in one click—always happy to chat!',
-    'Press ⌘K (or Ctrl+K) anytime to jump straight to any section or project.',
+    'Click Copy next to kg2878@srmist.edu.in to reach out in one click — always open to AI/ML roles & research!',
+    'Pro tip: Press ⌘K (or Ctrl+K) anywhere on the site to jump to any section or project.',
   ],
 };
 
-const GENERAL_FACTS = [
-  'Fun fact: I speak 4 languages — English, Hindi, German & Spanish!',
-  'Won Best Project & Best Team Lead for The Last CEO, holding Rank #1 across all phases.',
-  'Built a recycled-material butterfly garden with Swechha NGO & installed our city’s first campus e-waste bin.',
-  '180+ LeetCode problems solved · 9.88 CGPA · AI/ML Lead @ SRM Insider.',
+const FUN_FACTS = [
+  'I speak 4 languages: English & Hindi (fluent), plus German & Spanish (intermediate)!',
+  'I partnered with Saahas NGO to install my city’s first campus e-waste bin.',
+  'Built a recycled-material butterfly garden with Swechha Organization during my 2 years as Environment Head.',
+  'FridgeMind turns a single messy fridge photo into chef-grade zero-waste recipes in ~3 seconds!',
+  'GeoImpact Risk Engine hits R² = 0.97 (RMSE 0.088) across 2,160 APAC geopolitical shock scenarios.',
+  'CardSnap AI parses business cards in ~5 seconds using OpenCV + PaddleOCR with 0.85+ fuzzy duplicate matching.',
+  'I also built Yukti-AI on AWS PartyRock to help rural women micro-entrepreneurs stress-test business plans.',
+  'Big believer in “glass-box” AI — SHAP explainability powers both The Last CEO and GeoImpact.',
+  'Movie Recommendation System searches 45,000+ movies using TF-IDF cosine similarity + live TMDB discovery.',
+  'Green-Wash Verifier models multi-leg supply chains as NetworkX graphs to flag greenwashing claims.',
+  'Currently solving 180+ LeetCode problems while leading applied ML workshops at SRM Insider Community.',
+  'At SRM Placfv’s (Corporate), I help coordinate recruiter relations and campus placement drives.',
 ];
 
-const Companion = ({ mode, onChangeMode }) => {
+const Companion = ({ visible, onToggleVisible }) => {
   const [activeSection, setActiveSection] = useState('hero');
   const [factText, setFactText] = useState(SECTION_FACTS.hero[0]);
-  const [factCounter, setFactCounter] = useState(0);
-  const [bubbleOpen, setBubbleOpen] = useState(true);
+  const [factIndex, setFactIndex] = useState(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -68,91 +75,73 @@ const Companion = ({ mode, onChangeMode }) => {
     return () => observer.disconnect();
   }, []);
 
-  if (mode === 'hidden') {
+  if (!visible) {
     return (
       <button
         type="button"
         className="companion-restore-pill"
-        onClick={() => onChangeMode('figurine')}
-        aria-label="Summon companion guide"
+        onClick={() => onToggleVisible(true)}
+        aria-label="Summon Mini-Khanak"
       >
-        <span className="restore-dot" />
+        <img
+          src="/companion-figurine.jpg"
+          alt=""
+          className="restore-thumb"
+          aria-hidden="true"
+        />
         <span>Summon Mini-Khanak</span>
       </button>
     );
   }
 
   const handleNextFact = () => {
-    setBubbleOpen(true);
-    const pool = [...(SECTION_FACTS[activeSection] || []), ...GENERAL_FACTS];
-    const nextIdx = (factCounter + 1) % pool.length;
-    setFactCounter(nextIdx);
+    const pool = [...(SECTION_FACTS[activeSection] || []), ...FUN_FACTS];
+    const nextIdx = (factIndex + 1) % pool.length;
+    setFactIndex(nextIdx);
     setFactText(pool[nextIdx]);
   };
 
-  const toggleStyle = () => {
-    onChangeMode(mode === 'figurine' ? 'butterfly' : 'figurine');
-    setBubbleOpen(true);
-  };
-
   return (
-    <aside className="companion-dock" aria-label="Interactive portfolio companion">
-      {bubbleOpen && (
-        <div className="companion-bubble">
-          <div className="companion-bubble-head">
-            <span className="companion-name">
-              {mode === 'figurine' ? 'Mini-Khanak' : 'Origami Guide'}
-            </span>
-            <div className="companion-mini-actions">
-              <button
-                type="button"
-                onClick={toggleStyle}
-                title={mode === 'figurine' ? 'Switch to Origami Butterfly' : 'Switch to Mini-Khanak Figurine'}
-                aria-label="Switch companion style"
-              >
-                <RefreshCw size={12} />
-                <span>{mode === 'figurine' ? 'Butterfly' : 'Figurine'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeMode('hidden')}
-                title="Hide companion"
-                aria-label="Hide companion"
-              >
-                <X size={13} />
-              </button>
-            </div>
+    <aside className="companion-dock" aria-label="Mini-Khanak interactive guide">
+      <div className="companion-bubble">
+        <div className="companion-bubble-head">
+          <span className="companion-name">Mini-Khanak</span>
+          <div className="companion-mini-actions">
+            <button
+              type="button"
+              onClick={handleNextFact}
+              title="Show another fun fact"
+              aria-label="Show another fun fact"
+            >
+              <Sparkles size={12} />
+              <span>Fact</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onToggleVisible(false)}
+              title="Hide Mini-Khanak"
+              aria-label="Hide Mini-Khanak"
+            >
+              <X size={13} />
+            </button>
           </div>
-          <p className="companion-fact">{factText}</p>
         </div>
-      )}
+        <p className="companion-fact">{factText}</p>
+      </div>
 
       <button
         type="button"
-        className={`companion-actor ${mode}`}
+        className="companion-actor"
         onClick={handleNextFact}
-        title="Click for another fact about Khanak"
-        aria-label="Click for a personal fact about Khanak"
+        title="Click Mini-Khanak for a fun fact"
+        aria-label="Click Mini-Khanak for a fun fact"
       >
-        {mode === 'figurine' ? (
-          <img
-            src="/companion-figurine.jpg"
-            alt="Mini Khanak Figurine"
-            className="companion-img"
-          />
-        ) : (
-          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <g className="bf-left">
-              <polygon points="24,24 7,9 11,26 24,28" fill="#10B981" opacity="0.95" />
-              <polygon points="24,28 10,30 15,40 24,33" fill="#D97736" opacity="0.9" />
-            </g>
-            <g className="bf-right">
-              <polygon points="24,24 41,9 37,26 24,28" fill="#10B981" opacity="0.82" />
-              <polygon points="24,28 38,30 33,40 24,33" fill="#D97736" opacity="0.96" />
-            </g>
-            <line x1="24" y1="15" x2="24" y2="36" stroke="#F3F2EC" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        )}
+        <img
+          src="/companion-figurine.jpg"
+          alt="Mini Khanak Figurine"
+          className="companion-img"
+        />
+        <span className="companion-tap-pill">tap me</span>
       </button>
     </aside>
   );
