@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, Download, Copy, Check, Globe2 } from 'lucide-react';
+import { ArrowDownRight, Download, Copy, Check } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import Tilt3D from './Tilt3D';
@@ -8,10 +8,10 @@ import './Hero.css';
 const RESUME_URL = 'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
 
 const GREETINGS = [
-  { text: "Hello, I'm", lang: 'EN', full: 'English' },
-  { text: 'नमस्ते, मैं हूँ', lang: 'HI', full: 'Hindi' },
-  { text: 'Hallo, ich bin', lang: 'DE', full: 'German' },
-  { text: 'Hola, soy', lang: 'ES', full: 'Spanish' },
+  { text: "Hi, I'm", code: 'EN', language: 'English' },
+  { text: 'नमस्ते, मैं हूँ', code: 'HI', language: 'Hindi' },
+  { text: 'Hallo, ich bin', code: 'DE', language: 'German' },
+  { text: 'Hola, soy', code: 'ES', language: 'Spanish' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -239,45 +239,44 @@ const Hero = ({ onNotify }) => {
   const prefersReduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const visibleGreeting = prefersReduced ? GREETINGS[greetIdx].text : displayGreet;
-  const activeLanguage = GREETINGS[greetIdx];
+  const currentGreeting = GREETINGS[greetIdx];
+  const visibleGreeting = prefersReduced ? currentGreeting.text : displayGreet;
 
   return (
     <section id="hero" className="hero-section">
       <div className="hero-inner">
         <div className="hero-grid">
-          {/* LEFT COLUMN: Clear 4-Language Greeting + Sculptural Name + Human-Centric Tagline */}
+          {/* LEFT COLUMN: Clear 4-Language Greeting Switcher + Sculpted Display Name + Human-Centric Tagline */}
           <div className="hero-left">
-            <div className="hero-lang-bar" aria-label="Greeting in 4 languages I speak">
-              <div className="lang-greeting-live">
-                <Globe2 size={14} className="lang-globe" />
+            <div className="hero-greeting-bar">
+              <div className="greeting-live">
                 <span className="lang-text">{visibleGreeting}</span>
+                <span className="lang-name-hint">({currentGreeting.language})</span>
               </div>
-              <div className="lang-switcher" role="tablist" aria-label="Switch greeting language">
-                {GREETINGS.map((g, idx) => (
+              <div className="lang-switcher" role="group" aria-label="Choose greeting language">
+                {GREETINGS.map((item, idx) => (
                   <button
-                    key={g.lang}
+                    key={item.code}
                     type="button"
-                    role="tab"
-                    aria-selected={idx === greetIdx}
-                    title={`Greet in ${g.full}`}
-                    className={`lang-tab ${idx === greetIdx ? 'active' : ''}`}
+                    className={`lang-switch-btn ${idx === greetIdx ? 'active' : ''}`}
                     onClick={() => setGreetIdx(idx)}
+                    title={`Greet in ${item.language}`}
                   >
-                    {g.lang}
+                    {item.code}
                   </button>
                 ))}
               </div>
-              <span className="lang-hint">I speak {activeLanguage.full} (4 langs)</span>
             </div>
 
             <h1 className="hero-name">
-              Khanak <span className="hero-name-accent">Gupta</span>
+              Khanak Gupta<span className="hero-name-dot">.</span>
             </h1>
 
             <p className="hero-tagline">
-              Designing <span className="tag-emerald">human-centric AI</span> that listens,
-              explains, and <span className="tag-copper">protects</span>.
+              Crafting <span className="tag-emerald">human-centric AI</span> built for{' '}
+              <span className="tag-bright">clarity</span>,{' '}
+              <span className="tag-bright">trust</span> &amp;{' '}
+              <span className="tag-copper">real lives</span>.
             </p>
 
             <p className="hero-bio">
@@ -334,7 +333,7 @@ const Hero = ({ onNotify }) => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Unobstructed Architectural 3D Portrait + Orbital Halo + Pedestal Caption */}
+          {/* RIGHT COLUMN: Unobstructed 3D-Tilting Portrait + Architectural Z-Plane Callouts + 3D Orbital Halo */}
           <div className="hero-right">
             <canvas
               ref={orbitCanvasRef}
@@ -342,31 +341,33 @@ const Hero = ({ onNotify }) => {
               aria-hidden="true"
             />
 
-            <div className="portrait-assembly">
+            <div className="portrait-stage">
+              {/* Top-right architectural coordinate callout (outside photo) */}
+              <div className="portrait-callout callout-top">
+                <span className="callout-dot" />
+                <span>CHENNAI · OPEN TO INTERNSHIPS</span>
+              </div>
+
               <Tilt3D
-                maxTilt={10}
-                glareColor="rgba(16, 185, 129, 0.22)"
+                maxTilt={11}
+                glareColor="rgba(16, 185, 129, 0.24)"
                 className="portrait-slab"
               >
-                <span className="frame-tick tl" aria-hidden="true" />
-                <span className="frame-tick tr" aria-hidden="true" />
-                <span className="frame-tick bl" aria-hidden="true" />
-                <span className="frame-tick br" aria-hidden="true" />
                 <img
                   src="/profile.jpg"
                   alt="Khanak Gupta"
                   className="portrait-photo"
                 />
-                <div className="portrait-vignette" aria-hidden="true" />
+                <div className="portrait-frame-corners" aria-hidden="true" />
               </Tilt3D>
 
-              {/* Minimal external architectural pedestal caption (keeps photo 100% unobstructed) */}
-              <div className="portrait-pedestal">
-                <span className="pedestal-status">
-                  <span className="portrait-live-dot" />
-                  Chennai · Open to Internships
-                </span>
-                <span className="pedestal-meta">AI/ML · UROP</span>
+              {/* Bottom-left architectural specimen tag (outside photo) */}
+              <div className="portrait-callout callout-bottom">
+                <span className="callout-bar" aria-hidden="true" />
+                <div className="callout-stack">
+                  <span className="callout-role">AI/ML Lead · UROP Researcher</span>
+                  <span className="callout-sub">SRMIST CSE ’29 · 9.88 CGPA</span>
+                </div>
               </div>
             </div>
           </div>
