@@ -21,13 +21,6 @@ const PORTRAIT_BADGES = [
   { text: 'Corporate · SRM Placfv’s', accent: 'copper' },
 ];
 
-const HERO_STATS = [
-  { value: '9.88', label: 'CGPA @ SRMIST' },
-  { value: 'R² 0.97', label: 'Peak ML Forecast' },
-  { value: '180+', label: 'LeetCode Solved' },
-  { value: 'AI Lead', label: 'Promoted Aug ’26' },
-];
-
 const MARQUEE_ITEMS = [
   'XGBoost & SHAP',
   'PyTorch & Federated AI',
@@ -285,10 +278,8 @@ const Hero = ({ onNotify }) => {
             </p>
 
             <p className="hero-bio">
-              Computer Science Engineering student at <strong>SRMIST</strong> (9.88 CGPA),{' '}
-              <strong>AI/ML Lead</strong> at SRM Insider Community, UROP researcher in
-              privacy-preserving on-device health AI, and Corporate Member at{' '}
-              <strong>SRM Placfv&apos;s</strong>.
+              Computer Science student at SRMIST building predictive ML systems,
+              multimodal &amp; OCR pipelines, and privacy-preserving health AI.
             </p>
 
             <div className="hero-cta-row">
@@ -379,16 +370,6 @@ const Hero = ({ onNotify }) => {
               </div>
             </Tilt3D>
           </div>
-        </div>
-
-        {/* 3D-TILTING PROOF METRIC SLABS */}
-        <div className="hero-stats-grid">
-          {HERO_STATS.map((stat) => (
-            <Tilt3D key={stat.label} maxTilt={7} className="slab hero-stat-card">
-              <div className="hero-stat-value">{stat.value}</div>
-              <div className="hero-stat-label">{stat.label}</div>
-            </Tilt3D>
-          ))}
         </div>
       </div>
 
