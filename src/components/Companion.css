@@ -83,8 +83,8 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  animation: companionBob 3.6s ease-in-out infinite;
-  transition: transform 0.22s var(--ease-out);
+  animation: companionBob 5.2s ease-in-out infinite;
+  transition: transform 0.28s var(--ease-out);
 }
 
 .companion-actor:hover {
@@ -100,12 +100,12 @@
 
 .bf-left {
   transform-origin: 24px 24px;
-  animation: bfWingL 0.72s ease-in-out infinite;
+  animation: bfWingL 1.25s ease-in-out infinite;
 }
 
 .bf-right {
   transform-origin: 24px 24px;
-  animation: bfWingR 0.72s ease-in-out infinite;
+  animation: bfWingR 1.25s ease-in-out infinite;
 }
 
 .companion-restore-pill {
@@ -180,3 +180,4 @@
     border-radius: 15px;
   }
 }
+

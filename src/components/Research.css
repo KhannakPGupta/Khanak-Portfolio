@@ -215,7 +215,7 @@
 
 .ecg-wave {
   stroke-dasharray: 420;
-  animation: ecgFlow 2.6s linear infinite;
+  animation: ecgFlow 3.8s linear infinite;
 }
 
 @keyframes ecgFlow {
@@ -315,3 +315,4 @@
     grid-template-columns: 1fr;
   }
 }
+

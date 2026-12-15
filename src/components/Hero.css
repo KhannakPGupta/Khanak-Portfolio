@@ -89,24 +89,16 @@
 }
 
 .hero-name {
-  font-family: var(--font-display);
-  font-size: clamp(3.35rem, 6.4vw, 5.55rem);
-  font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.04em;
-  background: linear-gradient(135deg, #f8f7f2 15%, #dbe7e0 72%, #86efac 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hero-name-dot {
-  -webkit-text-fill-color: var(--emerald);
-  color: var(--emerald);
+  font-family: var(--font-serif);
+  font-size: clamp(3.15rem, 5.4vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
 }
 
 .hero-tagline {
-  font-size: clamp(1.25rem, 2.3vw, 1.72rem);
+  font-size: clamp(1.22rem, 2.2vw, 1.65rem);
   font-weight: 500;
   line-height: 1.32;
   color: var(--text-muted);
@@ -115,9 +107,6 @@
 
 .tag-bright {
   color: var(--text-main);
-  text-decoration: underline;
-  text-decoration-color: rgba(243, 242, 236, 0.28);
-  text-underline-offset: 5px;
 }
 
 .tag-emerald {
@@ -189,8 +178,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 520px;
-  height: 520px;
+  width: 550px;
+  height: 550px;
   max-width: 115vw;
   pointer-events: none;
   z-index: 0;
@@ -207,14 +196,15 @@
 .portrait-slab {
   position: relative;
   z-index: 2;
-  width: 280px;
-  max-width: 82vw;
-  height: 315px;
+  width: 310px;
+  max-width: 84vw;
+  height: 345px;
   border-radius: 22px;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid rgba(16, 185, 129, 0.38);
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78), 0 0 55px rgba(16, 185, 129, 0.18);
+  cursor: pointer;
 }
 
 .portrait-photo {
@@ -233,11 +223,11 @@
   pointer-events: none;
 }
 
-/* Original Architectural Callout Tags Mounted Outside the Portrait */
+/* Centered Architectural Callout Tags Mounted Outside the Portrait */
 .portrait-callout {
   position: relative;
   z-index: 4;
-  background: rgba(10, 14, 12, 0.9);
+  background: rgba(10, 14, 12, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-hairline);
@@ -245,15 +235,14 @@
 }
 
 .callout-top {
-  align-self: flex-end;
-  margin-bottom: -14px;
-  margin-right: -18px;
+  align-self: center;
+  margin-bottom: -13px;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.34rem 0.78rem;
-  border-radius: 8px;
-  border-color: rgba(16, 185, 129, 0.32);
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border-color: rgba(16, 185, 129, 0.34);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -270,27 +259,36 @@
 }
 
 .callout-bottom {
-  align-self: flex-start;
-  margin-top: -18px;
-  margin-left: -22px;
+  align-self: center;
+  margin-top: -16px;
   display: inline-flex;
-  align-items: stretch;
-  gap: 0.65rem;
-  padding: 0.58rem 0.95rem 0.58rem 0.65rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.56rem 0.95rem 0.56rem 0.7rem;
   border-radius: 12px;
-  border-color: rgba(217, 119, 54, 0.35);
+  border-color: rgba(16, 185, 129, 0.34);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.callout-bottom:hover {
+  border-color: var(--emerald);
+  transform: translateY(-2px);
 }
 
 .callout-bar {
   width: 3px;
+  height: 28px;
   border-radius: 999px;
   background: linear-gradient(180deg, var(--emerald), var(--copper));
+  flex-shrink: 0;
 }
 
 .callout-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 0.1rem;
 }
 
 .callout-role {
@@ -304,6 +302,16 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--text-muted);
+}
+
+.callout-pager {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--emerald-bright);
+  padding: 0.16rem 0.42rem;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  margin-left: 0.15rem;
 }
 
 /* KINETIC MARQUEE */
@@ -320,7 +328,7 @@
 .hero-marquee-track {
   display: flex;
   width: max-content;
-  animation: heroMarquee 28s linear infinite;
+  animation: heroMarquee 44s linear infinite;
 }
 
 .hero-marquee-track:hover {
@@ -381,8 +389,9 @@
   }
 
   .portrait-slab {
-    max-width: 265px;
-    height: 295px;
+    width: 285px;
+    max-width: 82vw;
+    height: 318px;
   }
 }
 
@@ -396,21 +405,13 @@
   }
 
   .portrait-orbit-canvas {
-    width: 360px;
-    height: 360px;
+    width: 380px;
+    height: 380px;
   }
 
   .portrait-slab {
-    width: 245px;
+    width: 260px;
     max-width: 82vw;
-    height: 275px;
-  }
-
-  .callout-top {
-    margin-right: 0;
-  }
-
-  .callout-bottom {
-    margin-left: 0;
+    height: 290px;
   }
 }

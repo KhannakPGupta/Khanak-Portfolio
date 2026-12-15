@@ -45,9 +45,9 @@ const SpatialBackdrop = () => {
     let t = 0;
 
     const drawFrame = () => {
-      t += reduceMotion ? 0 : 0.008;
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      t += reduceMotion ? 0 : 0.0038;
+      pointer.x += (pointer.tx - pointer.x) * 0.035;
+      pointer.y += (pointer.ty - pointer.y) * 0.035;
 
       const scrollRatio = Math.min(1, window.scrollY / Math.max(document.body.scrollHeight - height, 1));
       ctx.clearRect(0, 0, width, height);
@@ -99,8 +99,8 @@ const SpatialBackdrop = () => {
       // Subtle floating Z-depth ambient dust motes
       motes.forEach((m) => {
         if (!reduceMotion) {
-          m.y = (m.y - 0.00014 * m.z + 1) % 1;
-          m.x = (m.x + m.drift + 1) % 1;
+          m.y = (m.y - 0.00007 * m.z + 1) % 1;
+          m.x = (m.x + m.drift * 0.5 + 1) % 1;
         }
         const px = m.x * width + pointer.x * 22 * m.z;
         const py = m.y * height + pointer.y * 16 * m.z;

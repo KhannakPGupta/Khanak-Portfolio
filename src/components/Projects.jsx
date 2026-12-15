@@ -164,7 +164,7 @@ const Projects = forwardRef((_, ref) => {
 
     const tick = () => {
       if (isVisible && stageRef.current) {
-        angleRef.current += (targetAngleRef.current - angleRef.current) * 0.11;
+        angleRef.current += (targetAngleRef.current - angleRef.current) * 0.075;
         const n = PROJECTS.length;
         const stageWidth = stageRef.current.clientWidth || 960;
         const radiusX = Math.min(365, stageWidth * 0.37);

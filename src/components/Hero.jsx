@@ -14,6 +14,13 @@ const GREETINGS = [
   { text: 'Hola, soy', code: 'ES', language: 'Spanish' },
 ];
 
+const PORTRAIT_TAGS = [
+  { role: 'AI/ML Lead · SRM Insider', sub: 'Promoted Aug ’26' },
+  { role: 'UROP Researcher · SRMIST', sub: 'Federated Edge Health AI' },
+  { role: 'Corporate Member · SRM Placfv’s', sub: 'Student Placement Cell' },
+  { role: 'B.Tech CSE · 9.88 CGPA', sub: 'Class of 2029 · Chennai' },
+];
+
 const MARQUEE_ITEMS = [
   'XGBoost & SHAP',
   'PyTorch & Federated AI',
@@ -30,6 +37,7 @@ const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 const Hero = ({ onNotify }) => {
   const [greetIdx, setGreetIdx] = useState(0);
   const [displayGreet, setDisplayGreet] = useState(GREETINGS[0].text);
+  const [tagIdx, setTagIdx] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const orbitCanvasRef = useRef(null);
@@ -41,7 +49,7 @@ const Hero = ({ onNotify }) => {
     if (reduceMotion) return undefined;
 
     let frame = 0;
-    const total = 15;
+    const total = 22;
     let rafId = null;
 
     const step = () => {
@@ -73,7 +81,7 @@ const Hero = ({ onNotify }) => {
   useEffect(() => {
     const timer = setInterval(() => {
       setGreetIdx((prev) => (prev + 1) % GREETINGS.length);
-    }, 3600);
+    }, 5200);
     return () => clearInterval(timer);
   }, []);
 
@@ -137,9 +145,9 @@ const Hero = ({ onNotify }) => {
     let t = 0;
 
     const draw = () => {
-      t += reduceMotion ? 0 : 0.011;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      t += reduceMotion ? 0 : 0.0052;
+      pointer.x += (pointer.tx - pointer.x) * 0.04;
+      pointer.y += (pointer.ty - pointer.y) * 0.04;
 
       ctx.clearRect(0, 0, width, height);
       const cx = width / 2;
@@ -268,15 +276,12 @@ const Hero = ({ onNotify }) => {
               </div>
             </div>
 
-            <h1 className="hero-name">
-              Khanak Gupta<span className="hero-name-dot">.</span>
-            </h1>
+            <h1 className="hero-name">Khanak Gupta</h1>
 
             <p className="hero-tagline">
-              Crafting <span className="tag-emerald">human-centric AI</span> built for{' '}
-              <span className="tag-bright">clarity</span>,{' '}
-              <span className="tag-bright">trust</span> &amp;{' '}
-              <span className="tag-copper">real lives</span>.
+              Engineering <span className="tag-bright">explainable</span>,{' '}
+              <span className="tag-emerald">multimodal</span> &amp;{' '}
+              <span className="tag-copper">edge-resilient</span> AI systems.
             </p>
 
             <p className="hero-bio">
@@ -342,15 +347,16 @@ const Hero = ({ onNotify }) => {
             />
 
             <div className="portrait-stage">
-              {/* Top-right architectural coordinate callout (outside photo) */}
+              {/* Centered top architectural status tag */}
               <div className="portrait-callout callout-top">
                 <span className="callout-dot" />
                 <span>CHENNAI · OPEN TO INTERNSHIPS</span>
               </div>
 
               <Tilt3D
-                maxTilt={11}
-                glareColor="rgba(16, 185, 129, 0.24)"
+                maxTilt={9}
+                glareColor="rgba(16, 185, 129, 0.2)"
+                onClick={() => setTagIdx((prev) => (prev + 1) % PORTRAIT_TAGS.length)}
                 className="portrait-slab"
               >
                 <img
@@ -361,14 +367,22 @@ const Hero = ({ onNotify }) => {
                 <div className="portrait-frame-corners" aria-hidden="true" />
               </Tilt3D>
 
-              {/* Bottom-left architectural specimen tag (outside photo) */}
-              <div className="portrait-callout callout-bottom">
+              {/* Centered toggleable bottom architectural tag */}
+              <button
+                type="button"
+                className="portrait-callout callout-bottom"
+                onClick={() => setTagIdx((prev) => (prev + 1) % PORTRAIT_TAGS.length)}
+                title="Click to cycle role highlights"
+              >
                 <span className="callout-bar" aria-hidden="true" />
-                <div className="callout-stack">
-                  <span className="callout-role">AI/ML Lead · UROP Researcher</span>
-                  <span className="callout-sub">SRMIST CSE ’29 · 9.88 CGPA</span>
-                </div>
-              </div>
+                <span className="callout-stack">
+                  <span className="callout-role">{PORTRAIT_TAGS[tagIdx].role}</span>
+                  <span className="callout-sub">{PORTRAIT_TAGS[tagIdx].sub}</span>
+                </span>
+                <span className="callout-pager">
+                  {tagIdx + 1}/{PORTRAIT_TAGS.length}
+                </span>
+              </button>
             </div>
           </div>
         </div>
