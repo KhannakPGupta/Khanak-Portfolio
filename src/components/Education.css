@@ -24,72 +24,113 @@
   white-space: nowrap;
 }
 
-/* Option C: Monumental 9.88 Anchor Left + Two Flush Institution Cards Right */
+/* Circular Orbital CGPA Gauge Left + Two Flush Institution Cards Right */
 .edu-editorial-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 1.4rem;
-  align-items: stretch;
+  gap: 2rem;
+  align-items: center;
 }
 
-.edu-monument-card {
-  height: 100%;
-  border-radius: 20px;
-  background: radial-gradient(
-    circle at 28% 26%,
-    rgba(16, 185, 129, 0.16),
-    rgba(7, 11, 9, 0.96) 72%
-  );
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56), 0 0 36px rgba(16, 185, 129, 0.08);
-}
-
-.edu-monument-inner {
-  height: 100%;
-  padding: 1.75rem 1.85rem;
+.edu-orbital-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  padding: 0.5rem 0;
 }
 
-.edu-monument-kicker {
+.edu-orbital-ring-wrap {
+  position: relative;
+  width: 228px;
+  height: 228px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edu-orbital-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.2) 0%,
+    rgba(217, 119, 54, 0.08) 48%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.edu-orbital-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+}
+
+.edu-orbital-arc {
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.45));
+}
+
+.edu-orbital-center {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.15rem;
+}
+
+.edu-orbital-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--emerald-bright);
 }
 
-.edu-monument-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.edu-monument-num {
+.edu-orbital-value {
   font-family: var(--font-serif);
-  font-size: clamp(4.6rem, 7.2vw, 6.4rem);
+  font-size: 4rem;
   font-weight: 400;
-  line-height: 0.92;
+  line-height: 0.96;
   letter-spacing: -0.03em;
   color: var(--text-main);
 }
 
-.edu-monument-sub {
+.edu-orbital-scale {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
 }
 
-.edu-progress-block {
+.edu-orbital-caption {
+  width: 100%;
+  max-width: 245px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
 }
 
+.edu-orbital-degree {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 .edu-progress-track {
-  height: 6px;
+  width: 100%;
+  height: 5px;
   border-radius: 999px;
   background: rgba(243, 242, 236, 0.08);
   overflow: hidden;
@@ -104,11 +145,12 @@
 }
 
 .edu-progress-labels {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   letter-spacing: 0.04em;
   color: var(--text-subtle);
 }
@@ -251,6 +293,7 @@
 @media (max-width: 920px) {
   .edu-editorial-grid {
     grid-template-columns: 1fr;
+    gap: 1.6rem;
   }
 
   .edu-schools-col {

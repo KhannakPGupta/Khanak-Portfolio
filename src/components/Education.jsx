@@ -34,6 +34,10 @@ const INSTITUTIONS = [
   },
 ];
 
+const GAUGE_RADIUS = 88;
+const GAUGE_CIRCUMFERENCE = 2 * Math.PI * GAUGE_RADIUS;
+const CGPA_OFFSET = GAUGE_CIRCUMFERENCE * (1 - 0.988);
+
 const Education = () => {
   const [focusedId, setFocusedId] = useState('srm');
 
@@ -46,34 +50,93 @@ const Education = () => {
         <span className="edu-topbar-hint">Academic foundation · Faridabad → Chennai</span>
       </div>
 
-      {/* Option C: Monumental 9.88 Editorial Anchor + Two Interactive School Cards */}
+      {/* Circular Orbital 9.88 CGPA Gauge Left + Two Flush Institution Cards Right */}
       <div className="edu-editorial-grid reveal-on-scroll">
-        {/* LEFT: Monumental 9.88 CGPA Sculpture */}
-        <Tilt3D
-          maxTilt={4}
-          glareColor="rgba(16, 185, 129, 0.16)"
-          className="slab edu-monument-card"
-        >
-          <div className="edu-monument-inner">
-            <span className="edu-monument-kicker">CURRENT CGPA · SRMIST</span>
+        {/* LEFT: Sculpted Circular Orbital CGPA Gauge (No Rectangle Box) */}
+        <div className="edu-orbital-col">
+          <div className="edu-orbital-ring-wrap">
+            <div className="edu-orbital-halo" aria-hidden="true" />
 
-            <div className="edu-monument-hero">
-              <div className="edu-monument-num">9.88</div>
-              <p className="edu-monument-sub">B.Tech CSE · Class of 2029</p>
-            </div>
+            <svg
+              viewBox="0 0 220 220"
+              className="edu-orbital-svg"
+              role="img"
+              aria-label="Current CGPA 9.88 out of 10 at SRMIST"
+            >
+              <defs>
+                <linearGradient id="eduCgpaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#10B981" />
+                  <stop offset="68%" stopColor="#34D399" />
+                  <stop offset="100%" stopColor="#D97736" />
+                </linearGradient>
+              </defs>
 
-            <div className="edu-progress-block">
-              <div className="edu-progress-track">
-                <div className="edu-progress-fill" />
-              </div>
-              <div className="edu-progress-labels">
-                <span>AUG 2025</span>
-                <span className="emerald">IN PROGRESS</span>
-                <span>MAY 2029</span>
-              </div>
+              {/* Outer fine orbital tick circle */}
+              <circle
+                cx="110"
+                cy="110"
+                r="102"
+                fill="none"
+                stroke="rgba(52, 211, 153, 0.16)"
+                strokeWidth="1"
+                strokeDasharray="3 7"
+              />
+
+              {/* Dark circular obsidian disc */}
+              <circle
+                cx="110"
+                cy="110"
+                r="82"
+                fill="rgba(10, 16, 13, 0.9)"
+                stroke="rgba(243, 242, 236, 0.08)"
+                strokeWidth="1"
+              />
+
+              {/* Background gauge track */}
+              <circle
+                cx="110"
+                cy="110"
+                r={GAUGE_RADIUS}
+                fill="none"
+                stroke="rgba(243, 242, 236, 0.08)"
+                strokeWidth="7"
+              />
+
+              {/* Glowing 98.8% CGPA orbital arc */}
+              <circle
+                cx="110"
+                cy="110"
+                r={GAUGE_RADIUS}
+                fill="none"
+                stroke="url(#eduCgpaGrad)"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray={GAUGE_CIRCUMFERENCE.toFixed(1)}
+                strokeDashoffset={CGPA_OFFSET.toFixed(1)}
+                transform="rotate(-90 110 110)"
+                className="edu-orbital-arc"
+              />
+            </svg>
+
+            <div className="edu-orbital-center">
+              <span className="edu-orbital-kicker">CURRENT CGPA</span>
+              <span className="edu-orbital-value">9.88</span>
+              <span className="edu-orbital-scale">OUT OF 10.0</span>
             </div>
           </div>
-        </Tilt3D>
+
+          <div className="edu-orbital-caption">
+            <span className="edu-orbital-degree">B.Tech CSE · SRMIST &apos;29</span>
+            <div className="edu-progress-track">
+              <div className="edu-progress-fill" />
+            </div>
+            <div className="edu-progress-labels">
+              <span>AUG 2025</span>
+              <span className="emerald">IN PROGRESS</span>
+              <span>MAY 2029</span>
+            </div>
+          </div>
+        </div>
 
         {/* RIGHT: Two Flush-Aligned Interactive Institution Cards */}
         <div className="edu-schools-col">

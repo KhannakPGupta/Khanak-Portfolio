@@ -30,16 +30,22 @@ const CREDENTIALS = [
     organization: 'DeepLearning.AI & Stanford Online (Stanford University)',
     organizationDetails:
       'Joint online specialization by DeepLearning.AI and Stanford Online (Stanford University), delivered via Coursera.',
-    signatory: 'Andrew Ng — Founder, DeepLearning.AI & Adjunct Professor, Stanford University',
+    signatory:
+      'Andrew Ng — Founder, DeepLearning.AI & Adjunct Professor, Stanford University',
     date: 'Issued Jun 24, 2026',
     credentialId: 'W3U7RRGTIU2V',
+    verifyLabel: 'Verify on Coursera',
     verifyUrl: 'https://coursera.org/verify/specialization/W3U7RRGTIU2V',
-    driveViewUrl:
-      'https://drive.google.com/file/d/1_UmPdaVQR-FxG8nl8FZqtokysduMbk1r/view?usp=sharing',
-    drivePreviewUrl:
-      'https://drive.google.com/file/d/1_UmPdaVQR-FxG8nl8FZqtokysduMbk1r/preview',
-    summary:
-      'Completed all 3 courses covering supervised learning, neural networks, decision-tree ensembles, unsupervised learning, recommender systems, and reinforcement learning.',
+    documents: [
+      {
+        id: 'cert',
+        label: 'Certificate',
+        viewUrl:
+          'https://drive.google.com/file/d/1_UmPdaVQR-FxG8nl8FZqtokysduMbk1r/view?usp=sharing',
+        previewUrl:
+          'https://drive.google.com/file/d/1_UmPdaVQR-FxG8nl8FZqtokysduMbk1r/preview',
+      },
+    ],
     tabLabel: '3 Courses',
     detailsHeading: 'Completed Courses',
     detailsList: [
@@ -51,8 +57,8 @@ const CREDENTIALS = [
     ctaLabel: 'Inspect Certificate',
   },
   {
-    id: 'finlatics-lor',
-    kind: "FOUNDER'S LETTER OF RECOMMENDATION",
+    id: 'finlatics-mrep',
+    kind: 'CERTIFICATE + FOUNDER LOR',
     tag: 'MARKET RESEARCH',
     monogram: 'FN',
     tone: 'copper',
@@ -61,33 +67,47 @@ const CREDENTIALS = [
     organizationDetails:
       'Fincrux Technologies LLP (Finlatics) — DPIIT-recognized Startup under the Ministry of Commerce & Industry, Government of India, incubated at Atal Incubation Centre – NMIMS (Atal Innovation Mission, NITI Aayog, Govt. of India).',
     signatory: 'Nisant Mohta — Founder, Finlatics (Fincrux Technologies LLP)',
-    date: '2-Month Program · Mar – May 2026',
-    credentialId: 'MREP · FOUNDER LOR',
-    verifyUrl: '',
-    driveViewUrl:
-      'https://drive.google.com/file/d/10N_HgGrWIJHgshwEMgyk-a51ypl9r8wi/view?usp=sharing',
-    drivePreviewUrl:
-      'https://drive.google.com/file/d/10N_HgGrWIJHgshwEMgyk-a51ypl9r8wi/preview',
-    summary:
-      "Awarded a signed Founder's Letter of Recommendation recognizing diligent startup analysis across business model canvassing, market sizing, product testing, and MVP launch strategy.",
+    date: '02 Mar 2026 – 06 May 2026',
+    credentialId: 'MREP-968873dfb9d222f0',
+    verifyLabel: 'Verify Credential',
+    verifyUrl: 'https://finlatics.com/credentialscheck',
+    documents: [
+      {
+        id: 'cert',
+        label: 'Certificate',
+        viewUrl:
+          'https://drive.google.com/file/d/1ilxehOqwAA7Q7Da8BxtEih7v-tqVr_QT/view?usp=sharing',
+        previewUrl:
+          'https://drive.google.com/file/d/1ilxehOqwAA7Q7Da8BxtEih7v-tqVr_QT/preview',
+      },
+      {
+        id: 'lor',
+        label: "Founder's LoR",
+        viewUrl:
+          'https://drive.google.com/file/d/10N_HgGrWIJHgshwEMgyk-a51ypl9r8wi/view?usp=sharing',
+        previewUrl:
+          'https://drive.google.com/file/d/10N_HgGrWIJHgshwEMgyk-a51ypl9r8wi/preview',
+      },
+    ],
     tabLabel: 'Endorsed Skills',
-    detailsHeading: 'Founder Endorsement Highlights',
+    detailsHeading: 'Certificate & Founder Endorsement Highlights',
     detailsList: [
       'Business model canvassing & multi-angle startup evaluation',
       'Market size estimation, hypothesis, alpha & beta product testing',
       'Minimum Viable Product (MVP) launch & marketing–fundraising linkages',
     ],
     appliedIn: ['The Last CEO (Strategy Sim)', 'GeoImpact (Economic Risk)'],
-    ctaLabel: 'Inspect Letter',
+    ctaLabel: 'Inspect Certificate',
   },
 ];
 
 const Certifications = () => {
   const [cardViews, setCardViews] = useState({
     'ml-specialization': 'overview',
-    'finlatics-lor': 'overview',
+    'finlatics-mrep': 'overview',
   });
   const [activeVaultId, setActiveVaultId] = useState(null);
+  const [activeDocIdx, setActiveDocIdx] = useState(0);
 
   const cardRefs = useRef({});
   const overlayRef = useRef(null);
@@ -97,9 +117,18 @@ const Certifications = () => {
   const activeCred = activeVaultId
     ? CREDENTIALS.find((c) => c.id === activeVaultId)
     : null;
+  const activeDoc = activeCred
+    ? activeCred.documents[activeDocIdx] || activeCred.documents[0]
+    : null;
 
   const toggleCardTab = (id, tab) => {
     setCardViews((prev) => ({ ...prev, [id]: tab }));
+  };
+
+  const openVault = (credId, docIndex = 0) => {
+    closingRef.current = false;
+    setActiveDocIdx(docIndex);
+    setActiveVaultId(credId);
   };
 
   // FLIP Morph Expansion into Full-Screen Credential Document Vault
@@ -217,7 +246,7 @@ const Certifications = () => {
       <div className="cert-heading-row reveal-on-scroll">
         <h2 className="section-heading">Verified credentials &amp; letters</h2>
         <p className="cert-subhint">
-          Click either plaque to preview the actual signed certificate or letter of recommendation live
+          Click either plaque to preview the official signed certificate or founder&apos;s letter of recommendation live
         </p>
       </div>
 
@@ -225,6 +254,9 @@ const Certifications = () => {
       <div className="cert-grid reveal-on-scroll">
         {CREDENTIALS.map((cred) => {
           const view = cardViews[cred.id] || 'overview';
+          const primaryDoc = cred.documents[0];
+          const secondaryDoc = cred.documents[1];
+
           return (
             <div
               key={cred.id}
@@ -327,12 +359,21 @@ const Certifications = () => {
                     <button
                       type="button"
                       className={`cert-inspect-btn ${cred.tone}`}
-                      onClick={() => setActiveVaultId(cred.id)}
+                      onClick={() => openVault(cred.id, 0)}
                     >
                       <Maximize2 size={13} /> {cred.ctaLabel}
                     </button>
 
                     <div className="cert-foot-links">
+                      {secondaryDoc && (
+                        <button
+                          type="button"
+                          className="cert-link-btn"
+                          onClick={() => openVault(cred.id, 1)}
+                        >
+                          <FileText size={13} /> {secondaryDoc.label}
+                        </button>
+                      )}
                       {cred.verifyUrl && (
                         <a
                           href={cred.verifyUrl}
@@ -343,14 +384,16 @@ const Certifications = () => {
                           Verify ID <ExternalLink size={12} />
                         </a>
                       )}
-                      <a
-                        href={cred.driveViewUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="cert-link-btn"
-                      >
-                        <FileText size={13} /> Open PDF
-                      </a>
+                      {!secondaryDoc && (
+                        <a
+                          href={primaryDoc.viewUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="cert-link-btn"
+                        >
+                          <FileText size={13} /> Open PDF
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -362,6 +405,7 @@ const Certifications = () => {
 
       {/* FULL-SCREEN FLIP EXPANDED CREDENTIAL DOCUMENT VAULT (LIVE PDF VIEWER) */}
       {activeCred &&
+        activeDoc &&
         createPortal(
           <div
             ref={overlayRef}
@@ -384,16 +428,37 @@ const Certifications = () => {
                   <span className={`cert-kind ${activeCred.tone}`}>
                     {activeCred.kind}
                   </span>
-                  <span className="vault-serial">{activeCred.credentialId}</span>
+                  <span className="vault-serial">ID: {activeCred.credentialId}</span>
                 </div>
-                <button
-                  type="button"
-                  className="vault-close-btn"
-                  onClick={closeVault}
-                  aria-label="Close document preview"
-                >
-                  <X size={15} /> Close
-                </button>
+
+                <div className="vault-top-right">
+                  {activeCred.documents.length > 1 && (
+                    <div
+                      className="cert-inline-tabs"
+                      role="tablist"
+                      aria-label="Switch document"
+                    >
+                      {activeCred.documents.map((doc, idx) => (
+                        <button
+                          key={doc.id}
+                          type="button"
+                          className={`cert-tab-btn ${activeDocIdx === idx ? 'active' : ''}`}
+                          onClick={() => setActiveDocIdx(idx)}
+                        >
+                          {doc.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="vault-close-btn"
+                    onClick={closeVault}
+                    aria-label="Close document preview"
+                  >
+                    <X size={15} /> Close
+                  </button>
+                </div>
               </div>
 
               {/* Split Vault Body: Live Official Document Preview Left + Full Org Dossier Right */}
@@ -401,8 +466,9 @@ const Certifications = () => {
                 {/* LEFT: Live Embedded Official PDF */}
                 <div className="vault-doc-frame">
                   <iframe
-                    src={activeCred.drivePreviewUrl}
-                    title={`${activeCred.title} official document`}
+                    key={activeDoc.previewUrl}
+                    src={activeDoc.previewUrl}
+                    title={`${activeCred.title} — ${activeDoc.label}`}
                     className="vault-iframe"
                     allow="autoplay"
                   />
@@ -445,12 +511,12 @@ const Certifications = () => {
 
                   <div className="vault-actions">
                     <a
-                      href={activeCred.driveViewUrl}
+                      href={activeDoc.viewUrl}
                       target="_blank"
                       rel="noreferrer"
                       className={`cert-inspect-btn ${activeCred.tone}`}
                     >
-                      <FileText size={14} /> Open Original PDF
+                      <FileText size={14} /> Open {activeDoc.label} PDF
                       <ExternalLink size={13} />
                     </a>
                     {activeCred.verifyUrl && (
@@ -460,7 +526,7 @@ const Certifications = () => {
                         rel="noreferrer"
                         className="vault-verify-btn"
                       >
-                        Verify on Coursera <ExternalLink size={13} />
+                        {activeCred.verifyLabel} <ExternalLink size={13} />
                       </a>
                     )}
                   </div>
