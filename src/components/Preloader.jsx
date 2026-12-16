@@ -1,25 +1,23 @@
 import { useEffect, useState } from 'react';
 import './Preloader.css';
 
-const INTRO_STORAGE_KEY = 'kg_sig_intro_v5';
-
 const Preloader = () => {
   const [phase, setPhase] = useState(() => {
     if (typeof window === 'undefined') return 'done';
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
-    if (sessionStorage.getItem(INTRO_STORAGE_KEY)) return 'done';
     return 'show';
   });
 
   useEffect(() => {
-    if (phase !== 'show') return undefined;
-    sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
-    const fadeTimer = setTimeout(() => setPhase('exit'), 4150);
-    const doneTimer = setTimeout(() => setPhase('done'), 4750);
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(doneTimer);
-    };
+    if (phase === 'show') {
+      const fadeTimer = setTimeout(() => setPhase('exit'), 4150);
+      return () => clearTimeout(fadeTimer);
+    }
+    if (phase === 'exit') {
+      const doneTimer = setTimeout(() => setPhase('done'), 650);
+      return () => clearTimeout(doneTimer);
+    }
+    return undefined;
   }, [phase]);
 
   if (phase === 'done') return null;
