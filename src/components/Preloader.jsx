@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './Preloader.css';
 
-const INTRO_STORAGE_KEY = 'kg_sig_intro_v3';
+const INTRO_STORAGE_KEY = 'kg_sig_intro_v4';
 
 const Preloader = () => {
   const [phase, setPhase] = useState(() => {

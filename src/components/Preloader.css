@@ -50,13 +50,13 @@
   padding: 1.5rem 0;
 }
 
-/* Signature naturally slopes ~28 deg upward; adding -17 deg achieves a crisp ~45 deg upward angle */
+/* Gentle, natural upward handwriting slant (softened slightly for crisp balance) */
 .preloader-sig-frame {
   width: min(560px, 84vw);
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(-17deg);
+  transform: rotate(4deg);
   filter: drop-shadow(0 0 28px rgba(16, 185, 129, 0.24));
 }
 
