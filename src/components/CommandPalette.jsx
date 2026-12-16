@@ -29,6 +29,7 @@ const CommandPalette = ({ onClose, onSelectProject, onToggleCompanion, onNotify 
       { label: 'Jump to Experience & Leadership', tag: 'SECTION', icon: <Compass size={14} />, run: () => document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Education', tag: 'SECTION', icon: <Compass size={14} />, run: () => document.querySelector('#education')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Certifications & Recognition', tag: 'SECTION', icon: <Compass size={14} />, run: () => document.querySelector('#certifications')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Community (Rewriting The Code)', tag: 'COMMUNITY', icon: <Compass size={14} />, run: () => document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Contact', tag: 'SECTION', icon: <Compass size={14} />, run: () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Spin to The Last CEO (XGBoost)', tag: 'PROJECT', icon: <Sparkles size={14} />, run: () => onSelectProject?.(0) },
       { label: 'Spin to GeoImpact Risk Engine', tag: 'PROJECT', icon: <Sparkles size={14} />, run: () => onSelectProject?.(1) },
