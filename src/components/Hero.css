@@ -133,35 +133,77 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.hero-action-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  color: var(--emerald-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out);
+}
+
+.hero-action-primary:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--emerald);
+  transform: translateY(-1px);
+}
+
+.hero-action-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.48rem 0.92rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(243, 242, 236, 0.11);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-action-ghost:hover {
+  color: var(--text-main);
+  border-color: rgba(243, 242, 236, 0.24);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .hero-socials-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.15rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.1rem;
 }
 
-.hero-social-pill {
+.hero-social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(16, 21, 19, 0.65);
-  border: 1px solid var(--border-hairline);
-  color: var(--text-muted);
+  gap: 0.38rem;
+  color: var(--text-subtle);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  transition: all 0.22s ease;
+  font-size: 0.74rem;
+  transition: color 0.2s ease;
 }
 
-.hero-social-pill:hover {
+.hero-social-link:hover {
   color: var(--emerald-bright);
-  border-color: var(--border-emerald);
-  transform: translateY(-2px);
+}
+
+.hero-social-sep {
+  color: rgba(243, 242, 236, 0.18);
+  font-size: 0.75rem;
 }
 
 /* RIGHT: PROMINENT 3D PORTRAIT SLAB + UNBOXED ORBIT */
@@ -185,24 +227,16 @@
   z-index: 0;
 }
 
-.portrait-stage {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .portrait-slab {
   position: relative;
   z-index: 2;
-  width: 310px;
+  width: 315px;
   max-width: 84vw;
-  height: 345px;
-  border-radius: 22px;
+  height: 355px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(16, 185, 129, 0.38);
+  border: 1px solid rgba(16, 185, 129, 0.36);
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78), 0 0 55px rgba(16, 185, 129, 0.18);
   cursor: pointer;
 }
@@ -215,103 +249,81 @@
   display: block;
 }
 
-.portrait-frame-corners {
+.portrait-vignette {
   position: absolute;
-  inset: 10px;
-  border-radius: 14px;
-  border: 1px solid rgba(243, 242, 236, 0.14);
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 58%,
+    rgba(6, 9, 8, 0.86) 100%
+  );
   pointer-events: none;
 }
 
-/* Centered Architectural Callout Tags Mounted Outside the Portrait */
-.portrait-callout {
-  position: relative;
+.portrait-bottom-pill {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
   z-index: 4;
-  background: rgba(10, 14, 12, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.58rem 0.88rem;
+  border-radius: 14px;
+  background: rgba(8, 12, 10, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-main);
+  transform: translateZ(30px);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
-.callout-top {
-  align-self: center;
-  margin-bottom: -13px;
+.portrait-slab:hover .portrait-bottom-pill {
+  border-color: rgba(16, 185, 129, 0.58);
+  background: rgba(8, 12, 10, 0.9);
+}
+
+.portrait-pill-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.85rem;
-  border-radius: 999px;
-  border-color: rgba(16, 185, 129, 0.34);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-main);
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.callout-dot {
+.portrait-pill-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
-}
-
-.callout-bottom {
-  align-self: center;
-  margin-top: -16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.56rem 0.95rem 0.56rem 0.7rem;
-  border-radius: 12px;
-  border-color: rgba(16, 185, 129, 0.34);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
-}
-
-.callout-bottom:hover {
-  border-color: var(--emerald);
-  transform: translateY(-2px);
-}
-
-.callout-bar {
-  width: 3px;
-  height: 28px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--emerald), var(--copper));
   flex-shrink: 0;
 }
 
-.callout-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+.portrait-pill-dot.emerald {
+  background: var(--emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
 }
 
-.callout-role {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--text-main);
+.portrait-pill-dot.copper {
+  background: var(--copper);
+  box-shadow: 0 0 10px rgba(217, 119, 54, 0.85);
 }
 
-.callout-sub {
-  font-family: var(--font-mono);
+.portrait-pill-text {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portrait-pill-tap {
   font-size: 0.68rem;
   color: var(--text-muted);
-}
-
-.callout-pager {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--emerald-bright);
-  padding: 0.16rem 0.42rem;
-  border-radius: 6px;
-  background: rgba(16, 185, 129, 0.12);
-  margin-left: 0.15rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* KINETIC MARQUEE */

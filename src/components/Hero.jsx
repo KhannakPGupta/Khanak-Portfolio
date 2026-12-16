@@ -15,10 +15,10 @@ const GREETINGS = [
 ];
 
 const PORTRAIT_TAGS = [
-  { role: 'AI/ML Lead · SRM Insider', sub: 'Promoted Aug ’26' },
-  { role: 'UROP Researcher · SRMIST', sub: 'Federated Edge Health AI' },
-  { role: 'Corporate Member · SRM Placfv’s', sub: 'Student Placement Cell' },
-  { role: 'B.Tech CSE · 9.88 CGPA', sub: 'Class of 2029 · Chennai' },
+  { text: 'AI/ML Lead · SRM Insider', accent: 'emerald' },
+  { text: '9.88 CGPA · SRMIST CSE ’29', accent: 'copper' },
+  { text: 'UROP · Federated Health AI', accent: 'emerald' },
+  { text: 'Corporate · SRM Placfv’s', accent: 'copper' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -291,19 +291,19 @@ const Hero = ({ onNotify }) => {
             </p>
 
             <div className="hero-cta-row">
-              <a href="#projects" className="btn btn-primary">
-                Explore 3D Projects <ArrowDownRight size={17} />
+              <a href="#projects" className="hero-action-primary">
+                Explore Projects <ArrowDownRight size={14} />
               </a>
               <a
                 href={RESUME_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
+                className="hero-action-ghost"
               >
-                Resume <Download size={16} />
+                Resume <Download size={13} />
               </a>
-              <button type="button" className="btn btn-outline" onClick={handleCopyEmail}>
-                {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
+              <button type="button" className="hero-action-ghost" onClick={handleCopyEmail}>
+                {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
                 {copiedEmail ? 'Copied' : 'Email'}
               </button>
             </div>
@@ -313,33 +313,35 @@ const Hero = ({ onNotify }) => {
                 href="https://github.com/KhannakPGupta"
                 target="_blank"
                 rel="noreferrer"
-                className="hero-social-pill"
+                className="hero-social-link"
                 aria-label="GitHub"
               >
-                <FaGithub size={17} /> <span>GitHub</span>
+                <FaGithub size={14} /> <span>GitHub</span>
               </a>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <a
                 href="https://linkedin.com/in/khannakpgupta"
                 target="_blank"
                 rel="noreferrer"
-                className="hero-social-pill"
+                className="hero-social-link"
                 aria-label="LinkedIn"
               >
-                <FaLinkedin size={17} /> <span>LinkedIn</span>
+                <FaLinkedin size={14} /> <span>LinkedIn</span>
               </a>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <a
                 href="https://leetcode.com/u/KhannakPGupta"
                 target="_blank"
                 rel="noreferrer"
-                className="hero-social-pill"
+                className="hero-social-link"
                 aria-label="LeetCode"
               >
-                <SiLeetcode size={16} /> <span>LeetCode · 180+</span>
+                <SiLeetcode size={13} /> <span>LeetCode (180+)</span>
               </a>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Unobstructed 3D-Tilting Portrait + Architectural Z-Plane Callouts + 3D Orbital Halo */}
+          {/* RIGHT COLUMN: Clean 3D-Tilting Portrait + Single Sleek Bottom Toggle Pill + 3D Orbital Halo */}
           <div className="hero-right">
             <canvas
               ref={orbitCanvasRef}
@@ -347,44 +349,31 @@ const Hero = ({ onNotify }) => {
               aria-hidden="true"
             />
 
-            <div className="portrait-stage">
-              {/* Centered top architectural status tag */}
-              <div className="portrait-callout callout-top">
-                <span className="callout-dot" />
-                <span>CHENNAI · OPEN TO INTERNSHIPS</span>
+            <Tilt3D
+              maxTilt={9}
+              glareColor="rgba(16, 185, 129, 0.2)"
+              onClick={() => setTagIdx((prev) => (prev + 1) % PORTRAIT_TAGS.length)}
+              className="portrait-slab"
+            >
+              <img
+                src="/profile.jpg"
+                alt="Khanak Gupta"
+                className="portrait-photo"
+              />
+              <div className="portrait-vignette" aria-hidden="true" />
+
+              <div className="portrait-bottom-pill">
+                <span className="portrait-pill-left">
+                  <span
+                    className={`portrait-pill-dot ${PORTRAIT_TAGS[tagIdx].accent}`}
+                  />
+                  <span className="portrait-pill-text">
+                    {PORTRAIT_TAGS[tagIdx].text}
+                  </span>
+                </span>
+                <span className="portrait-pill-tap">tap ↻</span>
               </div>
-
-              <Tilt3D
-                maxTilt={9}
-                glareColor="rgba(16, 185, 129, 0.2)"
-                onClick={() => setTagIdx((prev) => (prev + 1) % PORTRAIT_TAGS.length)}
-                className="portrait-slab"
-              >
-                <img
-                  src="/profile.jpg"
-                  alt="Khanak Gupta"
-                  className="portrait-photo"
-                />
-                <div className="portrait-frame-corners" aria-hidden="true" />
-              </Tilt3D>
-
-              {/* Centered toggleable bottom architectural tag */}
-              <button
-                type="button"
-                className="portrait-callout callout-bottom"
-                onClick={() => setTagIdx((prev) => (prev + 1) % PORTRAIT_TAGS.length)}
-                title="Click to cycle role highlights"
-              >
-                <span className="callout-bar" aria-hidden="true" />
-                <span className="callout-stack">
-                  <span className="callout-role">{PORTRAIT_TAGS[tagIdx].role}</span>
-                  <span className="callout-sub">{PORTRAIT_TAGS[tagIdx].sub}</span>
-                </span>
-                <span className="callout-pager">
-                  {tagIdx + 1}/{PORTRAIT_TAGS.length}
-                </span>
-              </button>
-            </div>
+            </Tilt3D>
           </div>
         </div>
       </div>
