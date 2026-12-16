@@ -6,31 +6,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.55s var(--ease-out), transform 0.6s var(--ease-out);
+  transition: opacity 0.6s var(--ease-out), transform 0.65s var(--ease-out);
   cursor: pointer;
   overflow: hidden;
 }
 
 .preloader-curtain.exit {
   opacity: 0;
-  transform: translateY(-14px);
+  transform: translateY(-16px);
   pointer-events: none;
 }
 
 .preloader-aura {
   position: absolute;
-  width: min(560px, 90vw);
-  height: 320px;
+  width: min(720px, 94vw);
+  height: 440px;
   border-radius: 999px;
   background: radial-gradient(
-    ellipse at 36% 50%,
-    rgba(16, 185, 129, 0.14),
-    rgba(217, 119, 54, 0.09) 55%,
+    ellipse at 40% 50%,
+    rgba(16, 185, 129, 0.16),
+    rgba(217, 119, 54, 0.1) 55%,
     transparent 74%
   );
-  filter: blur(42px);
+  filter: blur(48px);
   pointer-events: none;
-  animation: auraBreath 1.8s var(--ease-out) forwards;
+  animation: auraBreath 2.4s var(--ease-out) forwards;
 }
 
 .preloader-inner {
@@ -39,71 +39,80 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1.75rem;
   padding: 0 1.5rem;
 }
 
-.preloader-sig-frame {
-  width: min(350px, 78vw);
+.preloader-sig-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 22px rgba(16, 185, 129, 0.22));
+  padding: 1.5rem 0;
 }
 
-/* Smooth left-to-right feathered ink-writing reveal */
+/* Signature naturally slopes ~28 deg upward; adding -17 deg achieves a crisp ~45 deg upward angle */
+.preloader-sig-frame {
+  width: min(560px, 84vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-17deg);
+  filter: drop-shadow(0 0 28px rgba(16, 185, 129, 0.24));
+}
+
+/* Directional ink-writing reveal perpendicular to the handwriting baseline (starts at K -> Khannak -> P -> Gupta) */
 .preloader-sig-img {
   width: 100%;
   height: auto;
   display: block;
   user-select: none;
   -webkit-mask-image: linear-gradient(
-    102deg,
+    62deg,
     #000 0%,
-    #000 44%,
-    transparent 56%,
+    #000 45%,
+    transparent 54%,
     transparent 100%
   );
   mask-image: linear-gradient(
-    102deg,
+    62deg,
     #000 0%,
-    #000 44%,
-    transparent 56%,
+    #000 45%,
+    transparent 54%,
     transparent 100%
   );
-  -webkit-mask-size: 260% 100%;
-  mask-size: 260% 100%;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-  animation: writeRealSignature 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  -webkit-mask-size: 320% 320%;
+  mask-size: 320% 320%;
+  -webkit-mask-position: 100% 0%;
+  mask-position: 100% 0%;
+  animation: writeFromKhannak 1.85s cubic-bezier(0.32, 0.06, 0.22, 1) 0.15s forwards;
 }
 
 .preloader-caption {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.26em;
-  color: var(--text-subtle);
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  color: var(--text-muted);
   opacity: 0;
-  transform: translateY(6px);
-  animation: captionRise 0.65s var(--ease-out) 0.55s forwards;
+  transform: translateY(8px);
+  animation: captionRise 0.75s var(--ease-out) 1.25s forwards;
 }
 
-@keyframes writeRealSignature {
-  from {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-    transform: scale(0.97);
+@keyframes writeFromKhannak {
+  0% {
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    opacity: 0.85;
   }
-  to {
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
-    transform: scale(1);
+  100% {
+    -webkit-mask-position: 0% 100%;
+    mask-position: 0% 100%;
+    opacity: 1;
   }
 }
 
 @keyframes captionRise {
   to {
-    opacity: 0.85;
+    opacity: 0.9;
     transform: translateY(0);
   }
 }
@@ -111,10 +120,16 @@
 @keyframes auraBreath {
   from {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.86);
   }
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .preloader-sig-frame {
+    width: min(420px, 86vw);
   }
 }
