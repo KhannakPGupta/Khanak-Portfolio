@@ -678,36 +678,38 @@ const Research = () => {
 
         {/* RIGHT: Short, High-Impact Editorial Research Brief + Expand Trigger */}
         <div ref={briefRef} className="research-brief">
-          <div className="research-brief-meta">
-            <span className="research-badge">ONGOING UROP · SEP 2026</span>
-            <span className="research-advisor-inline">
-              Advised by <strong>Dr. Vinston Raja R.</strong>
-            </span>
-          </div>
-
-          <h2 className="research-headline">
-            Secure AI-Powered Personal Health Companion
-          </h2>
-
-          <p className="research-short-copy">
-            On-device Federated Learning &amp; TinyML fusing smartwatch biosignals
-            with hyperlocal AQI to trigger early strain alerts during heat waves
-            and pollution spikes — with{' '}
-            <strong>zero raw health data ever leaving the device</strong>.
-          </p>
-
-          <div className="research-kpi-row">
-            <div className="research-kpi-box">
-              <span className="kpi-val emerald">0 KB</span>
-              <span className="kpi-lbl">Cloud Upload</span>
+          <div className="research-brief-main">
+            <div className="research-brief-meta">
+              <span className="research-badge">ONGOING UROP · SEP 2026</span>
+              <span className="research-advisor-inline">
+                Advised by <strong>Dr. Vinston Raja R.</strong>
+              </span>
             </div>
-            <div className="research-kpi-box">
-              <span className="kpi-val copper">TinyML</span>
-              <span className="kpi-lbl">Edge PyTorch</span>
-            </div>
-            <div className="research-kpi-box">
-              <span className="kpi-val emerald">Offline</span>
-              <span className="kpi-lbl">Disaster Ready</span>
+
+            <h2 className="research-headline">
+              Secure AI-Powered Personal Health Companion
+            </h2>
+
+            <p className="research-short-copy">
+              On-device Federated Learning &amp; TinyML fusing smartwatch biosignals
+              with hyperlocal AQI to trigger early strain alerts during heat waves
+              and pollution spikes — with{' '}
+              <strong>zero raw health data ever leaving the device</strong>.
+            </p>
+
+            <div className="research-kpi-row">
+              <div className="research-kpi-box">
+                <span className="kpi-val emerald">0 KB</span>
+                <span className="kpi-lbl">Cloud Upload</span>
+              </div>
+              <div className="research-kpi-box">
+                <span className="kpi-val copper">TinyML</span>
+                <span className="kpi-lbl">Edge PyTorch</span>
+              </div>
+              <div className="research-kpi-box">
+                <span className="kpi-val emerald">Offline</span>
+                <span className="kpi-lbl">Disaster Ready</span>
+              </div>
             </div>
           </div>
 
