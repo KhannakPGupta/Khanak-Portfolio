@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Research from './components/Research';
 import Experience from './components/Experience';
 import Education from './components/Education';
+import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Companion from './components/Companion';
@@ -104,6 +105,7 @@ function App() {
         <Research />
         <Experience />
         <Education />
+        <Certifications />
         <Contact onNotify={notify} />
       </main>
 

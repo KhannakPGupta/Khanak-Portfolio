@@ -24,7 +24,7 @@ const Contact = ({ onNotify }) => {
     <section id="contact" className="section contact-section">
       <div className="section-header reveal-on-scroll">
         <div>
-          <span className="section-kicker">07 / Let&apos;s Collaborate</span>
+          <span className="section-kicker">08 — Let&apos;s Collaborate</span>
           <h2 className="section-heading">Get in Touch</h2>
         </div>
         <p className="section-subtitle">

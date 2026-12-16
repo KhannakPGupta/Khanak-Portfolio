@@ -1,170 +1,263 @@
-.edu-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.edu-primary-slab {
-  padding: 2rem 2.25rem;
+/* Consistent Editorial Topbar */
+.edu-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  border-color: rgba(16, 185, 129, 0.25);
-}
-
-.edu-left {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.edu-icon-box {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: var(--emerald-bright);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.edu-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.edu-degree {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 400;
-  color: var(--text-main);
-  line-height: 1.15;
-}
-
-.edu-school {
-  font-size: 0.96rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.edu-meta-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-subtle);
-}
-
-.edu-meta-list span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.edu-cgpa-box {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.95rem 1.45rem;
-  border-radius: 14px;
-  background: var(--bg-well);
-  border: 1px solid var(--border-emerald);
-  flex-shrink: 0;
-}
-
-.cgpa-icon {
-  color: var(--copper);
-}
-
-.cgpa-label {
-  color: var(--text-muted);
-  font-size: 0.68rem;
-}
-
-.cgpa-value {
-  font-family: var(--font-mono);
-  font-size: 1.85rem;
-  font-weight: 700;
-  color: var(--emerald-bright);
-  line-height: 1.1;
-}
-
-.edu-secondary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
+  margin-bottom: 2.25rem;
 }
 
-.edu-mini-slab {
-  padding: 1.4rem 1.5rem;
+.edu-kicker {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.edu-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.edu-topbar-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+/* Option C: Monumental 9.88 Anchor Left + Two Flush Institution Cards Right */
+.edu-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.edu-monument-card {
+  height: 100%;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at 28% 26%,
+    rgba(16, 185, 129, 0.16),
+    rgba(7, 11, 9, 0.96) 72%
+  );
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56), 0 0 36px rgba(16, 185, 129, 0.08);
+}
+
+.edu-monument-inner {
+  height: 100%;
+  padding: 1.75rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.edu-monument-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--emerald-bright);
+}
+
+.edu-monument-hero {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
 }
 
-.cert-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.edu-mini-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--emerald);
-  font-size: 0.7rem;
-}
-
-.cert-tag {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  padding: 0.14rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(217, 119, 54, 0.13);
-  color: var(--copper);
-}
-
-.edu-mini-title {
+.edu-monument-num {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: clamp(4.6rem, 7.2vw, 6.4rem);
   font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
   color: var(--text-main);
-  line-height: 1.2;
 }
 
-.edu-mini-sub {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-.edu-mini-foot {
-  margin-top: auto;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--border-hairline);
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
+.edu-monument-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.edu-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edu-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(243, 242, 236, 0.08);
+  overflow: hidden;
+}
+
+.edu-progress-fill {
+  width: 34%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+.edu-progress-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
   color: var(--text-subtle);
 }
 
-@media (max-width: 960px) {
-  .edu-primary-slab {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .edu-secondary-grid {
+.edu-progress-labels .emerald {
+  color: var(--emerald-bright);
+}
+
+/* RIGHT: Two Equal-Height Interactive Institution Cards */
+.edu-schools-col {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1.05rem;
+  height: 100%;
+}
+
+.edu-inst-card {
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(
+    165deg,
+    rgba(16, 23, 20, 0.88) 0%,
+    rgba(9, 13, 11, 0.94) 100%
+  );
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.edu-inst-card.emerald.is-focused {
+  border-color: rgba(52, 211, 153, 0.44);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.54), 0 0 24px rgba(16, 185, 129, 0.09);
+}
+
+.edu-inst-card.copper.is-focused {
+  border-color: rgba(217, 119, 54, 0.46);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.54), 0 0 24px rgba(217, 119, 54, 0.09);
+}
+
+.edu-inst-inner {
+  height: 100%;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.edu-inst-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.edu-inst-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.edu-inst-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.edu-inst-period.emerald {
+  color: var(--emerald-bright);
+}
+
+.edu-inst-period.copper {
+  color: #f3b486;
+}
+
+.edu-inst-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--text-subtle);
+}
+
+.edu-inst-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.edu-inst-badge.emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald-bright);
+}
+
+.edu-inst-badge.copper {
+  background: rgba(217, 119, 54, 0.15);
+  color: #f3b486;
+}
+
+.edu-inst-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.edu-inst-degree {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.14;
+  color: var(--text-main);
+}
+
+.edu-inst-school {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.edu-inst-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.edu-inst-highlights span {
+  padding: 0.24rem 0.62rem;
+  border-radius: 8px;
+  background: rgba(5, 8, 7, 0.78);
+  border: 1px solid rgba(243, 242, 236, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #c7d1cb;
+}
+
+@media (max-width: 920px) {
+  .edu-editorial-grid {
     grid-template-columns: 1fr;
+  }
+
+  .edu-schools-col {
+    grid-template-rows: auto;
+  }
+
+  .edu-topbar-hint {
+    display: none;
   }
 }

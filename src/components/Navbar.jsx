@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { name: 'Research', href: '#research' },
   { name: 'Experience', href: '#experience' },
   { name: 'Education', href: '#education' },
+  { name: 'Credentials', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 

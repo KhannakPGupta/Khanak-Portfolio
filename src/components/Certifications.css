@@ -1,0 +1,637 @@
+/* Consistent Editorial Topbar */
+.cert-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+.cert-kicker {
+  margin-bottom: 0;
+  white-space: nowrap;
+  color: var(--copper);
+}
+
+.cert-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.cert-topbar-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.cert-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cert-subhint {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Symmetrical 2-Column Holographic Credential Plaques */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.cert-slot {
+  height: 100%;
+}
+
+.cert-plaque {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(16, 23, 20, 0.92) 0%,
+    rgba(9, 13, 11, 0.96) 100%
+  );
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.cert-plaque.emerald {
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.cert-plaque.copper {
+  border-color: rgba(217, 119, 54, 0.32);
+}
+
+.cert-plaque.emerald:hover {
+  border-color: rgba(52, 211, 153, 0.52);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.62), 0 0 30px rgba(16, 185, 129, 0.12);
+}
+
+.cert-plaque.copper:hover {
+  border-color: rgba(217, 119, 54, 0.56);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.62), 0 0 30px rgba(217, 119, 54, 0.12);
+}
+
+.cert-foil-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(52, 211, 153, 0.09) 42%,
+    rgba(243, 242, 236, 0.08) 50%,
+    rgba(217, 119, 54, 0.09) 58%,
+    transparent 76%
+  );
+  background-size: 230% 230%;
+  background-position: 0% 50%;
+  transition: background-position 0.75s ease;
+}
+
+.cert-plaque:hover .cert-foil-sheen {
+  background-position: 100% 50%;
+}
+
+.cert-plaque-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.cert-plaque-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.cert-seal-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cert-monogram {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(5, 8, 7, 0.9);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cert-monogram.emerald {
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: var(--emerald-bright);
+}
+
+.cert-monogram.copper {
+  border: 1px solid rgba(217, 119, 54, 0.44);
+  color: #f3b486;
+}
+
+.cert-kind-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.cert-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cert-kind.emerald {
+  color: var(--emerald-bright);
+}
+
+.cert-kind.copper {
+  color: #f3b486;
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-subtle);
+}
+
+/* Inline Overview / Details Switcher */
+.cert-inline-tabs {
+  display: inline-flex;
+  padding: 0.18rem;
+  border-radius: 999px;
+  background: rgba(5, 8, 7, 0.85);
+  border: 1px solid var(--border-hairline);
+}
+
+.cert-tab-btn {
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cert-tab-btn.active {
+  background: rgba(243, 242, 236, 0.12);
+  color: var(--text-main);
+}
+
+/* Body Content (min-height keeps switching tabs rock-solid with zero jump) */
+.cert-body-view {
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cert-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-main);
+}
+
+.cert-org-primary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d6dfd9;
+}
+
+.cert-org-full {
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.cert-signatory {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: #bac6bf;
+}
+
+.cert-signatory .emerald {
+  color: var(--emerald-bright);
+  flex-shrink: 0;
+}
+
+.cert-signatory .copper {
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.cert-list-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+}
+
+.cert-list-kicker.emerald {
+  color: var(--emerald-bright);
+}
+
+.cert-list-kicker.copper {
+  color: #f3b486;
+}
+
+.cert-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.44rem;
+}
+
+.cert-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.48rem;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #c5cfc9;
+}
+
+.cert-check {
+  flex-shrink: 0;
+  margin-top: 0.16rem;
+}
+
+.cert-check.emerald {
+  color: var(--emerald-bright);
+}
+
+.cert-check.copper {
+  color: var(--copper);
+}
+
+.cert-applied-row {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cert-applied-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-subtle);
+}
+
+.cert-applied-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cert-applied-chips span {
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(243, 242, 236, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #dde6e1;
+}
+
+/* Footer Action Bar */
+.cert-plaque-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.cert-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 11px;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.cert-inspect-btn.emerald {
+  background: var(--emerald);
+  color: #04110c;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.24);
+}
+
+.cert-inspect-btn.emerald:hover {
+  background: var(--emerald-bright);
+  transform: translateY(-1px);
+}
+
+.cert-inspect-btn.copper {
+  background: var(--copper);
+  color: #0a0604;
+  box-shadow: 0 10px 24px rgba(217, 119, 54, 0.24);
+}
+
+.cert-inspect-btn.copper:hover {
+  background: #e98947;
+  transform: translateY(-1px);
+}
+
+.cert-foot-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cert-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  transition: all 0.2s ease;
+}
+
+.cert-link-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+/* ===================================================================== */
+/* FULL-SCREEN FLIP CREDENTIAL DOCUMENT VAULT (LIVE PDF VIEWER)          */
+/* ===================================================================== */
+.cert-vault-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: rgba(4, 7, 6, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+.cert-vault-aura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 24% 30%, rgba(16, 185, 129, 0.14), transparent 46%),
+    radial-gradient(circle at 76% 72%, rgba(217, 119, 54, 0.11), transparent 44%);
+}
+
+.cert-vault-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 95vw);
+  height: min(690px, 92vh);
+  padding: 1.35rem 1.55rem 1.45rem;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(16, 24, 20, 0.98) 0%, rgba(8, 12, 10, 0.99) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.86), 0 0 65px rgba(16, 185, 129, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.cert-vault-sheet.copper {
+  border-color: rgba(217, 119, 54, 0.4);
+  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.86), 0 0 65px rgba(217, 119, 54, 0.13);
+}
+
+.vault-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vault-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vault-serial {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-hairline);
+}
+
+.vault-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vault-close-btn:hover {
+  border-color: var(--border-emerald);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.vault-body-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: 1.35rem;
+}
+
+.vault-doc-frame {
+  height: 100%;
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b100e;
+  border: 1px solid rgba(243, 242, 236, 0.12);
+}
+
+.vault-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.vault-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.vault-info-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.vault-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+}
+
+.vault-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--text-main);
+}
+
+.vault-org {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #dce5e0;
+  margin-top: -0.35rem;
+}
+
+.vault-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.vault-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+}
+
+.vault-text {
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--text-muted);
+}
+
+.vault-text.strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.vault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.vault-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.vault-verify-btn:hover {
+  border-color: var(--border-emerald);
+  color: var(--emerald-bright);
+}
+
+@media (max-width: 960px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-topbar-hint {
+    display: none;
+  }
+
+  .cert-vault-sheet {
+    height: auto;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .vault-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-doc-frame {
+    height: 360px;
+  }
+}
