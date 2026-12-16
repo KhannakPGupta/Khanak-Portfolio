@@ -79,7 +79,7 @@ const Contact = ({ onNotify }) => {
       </div>
 
       <div className="contact-intro reveal-on-scroll">
-        <h2 className="section-heading">Get in Touch</h2>
+        <h2 className="section-heading">Say hello — flip my card to drop a note.</h2>
         <p className="contact-sub">
           Open to AI/ML internships, applied research collaborations, and high-impact engineering teams.
         </p>
