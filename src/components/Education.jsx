@@ -65,9 +65,14 @@ const Education = () => {
             >
               <defs>
                 <linearGradient id="eduCgpaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#10B981" />
-                  <stop offset="68%" stopColor="#34D399" />
-                  <stop offset="100%" stopColor="#D97736" />
+                  <stop offset="0%" stopColor="#34D399" />
+                  <stop offset="42%" stopColor="#10B981" />
+                  <stop offset="74%" stopColor="#D97736" />
+                  <stop offset="100%" stopColor="#F3B486" />
+                </linearGradient>
+                <linearGradient id="eduOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(52, 211, 153, 0.34)" />
+                  <stop offset="100%" stopColor="rgba(217, 119, 54, 0.34)" />
                 </linearGradient>
               </defs>
 
@@ -77,7 +82,7 @@ const Education = () => {
                 cy="110"
                 r="102"
                 fill="none"
-                stroke="rgba(52, 211, 153, 0.16)"
+                stroke="url(#eduOuterGrad)"
                 strokeWidth="1"
                 strokeDasharray="3 7"
               />
@@ -170,8 +175,8 @@ const Education = () => {
                   </div>
 
                   <div className="edu-inst-copy">
-                    <h3 className="edu-inst-degree">{inst.degree}</h3>
-                    <p className="edu-inst-school">{inst.school}</p>
+                    <h3 className="edu-inst-degree">{inst.school}</h3>
+                    <p className="edu-inst-school">{inst.degree}</p>
                   </div>
 
                   <div className="edu-inst-highlights">
