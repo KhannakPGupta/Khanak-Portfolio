@@ -1,163 +1,248 @@
+import { useState } from 'react';
 import {
-  Briefcase,
-  Trophy,
   Award,
-  Building2,
-  Brain,
+  Briefcase,
   Sparkles,
-  Users,
+  Brain,
+  Building2,
   TrendingUp,
 } from 'lucide-react';
 import Tilt3D from './Tilt3D';
 import './Experience.css';
 
+// Chronological 2022 -> Present across the Horizontal Wave Timeline
 const EXPERIENCES = [
   {
-    id: 1,
-    type: 'corporate',
-    title: 'Corporate Member',
-    organization: "SRM Placfv's · Official Student Placement Team",
-    date: 'Oct 2026 – Present',
-    description: [
-      'Facilitate corporate relations, recruiter outreach, and campus placement drive coordination under the SRMIST Career Center.',
-      'Bridge communication between visiting industry recruiters and student candidates during recruitment cycles.',
-    ],
-    icon: <Building2 size={18} />,
+    id: 'paryavaran',
+    num: '01',
+    row: 'top',
+    colSpan: 'col-1-3',
+    date: 'Mar 2022 – Mar 2024',
+    shortDate: '2022 – 2024',
+    title: 'Head, Environment Club',
+    organization: 'The Shriram Millennium School, Faridabad',
+    tone: 'copper',
+    icon: <Award size={15} />,
+    promotion: null,
+    summary:
+      "2-yr elected Head & youngest ICSE sustainability panelist; partnered with Saahas & Swechha NGOs for the city's first campus e-waste bin and a recycled butterfly garden.",
   },
   {
-    id: 2,
-    type: 'research',
-    title: 'Undergraduate Researcher (UROP)',
-    organization: 'Dept. of Computational Intelligence, SRMIST',
-    date: 'Sep 2026 – Present',
-    description: [
-      'Designing a secure, privacy-preserving, on-device AI & Federated Learning health companion under Dr. Vinston Raja R.',
-      'Focused on real-time stress monitoring and early health warnings during heat waves, floods, and high-AQI events.',
-    ],
-    icon: <Brain size={18} />,
-  },
-  {
-    id: 3,
-    type: 'lead',
-    title: 'AI/ML Lead',
-    promotion: 'Promoted from AI/ML Member (Apr 2026 – Aug 2026)',
-    organization: 'SRM Insider Community',
-    date: 'Aug 2026 – Present',
-    description: [
-      "Lead the community's applied ML projects, directing end-to-end model building and evaluation across shared datasets.",
-      'Organize regular AI/ML skill-building sessions and technical workshops to strengthen applied machine learning fundamentals.',
-    ],
-    icon: <Sparkles size={18} />,
-  },
-  {
-    id: 4,
-    type: 'community',
-    title: 'Member',
-    organization: 'Rewriting The Code (RTC)',
-    date: 'Jul 2026 – Present',
-    description: [
-      'Selected for a premier global community of early-career women in technology.',
-      'Take part in technical workshops, mentorship programs, and industry networking events.',
-    ],
-    icon: <Users size={18} />,
-  },
-  {
-    id: 5,
-    type: 'work',
+    id: 'envision',
+    num: '02',
+    row: 'bottom',
+    colSpan: 'col-2-4',
+    date: 'Sep 2025 – Jun 2026',
+    shortDate: "Sep '25 – Jun '26",
     title: 'AI/ML Trainee & Volunteer',
     organization: 'Team Envision · SRMIST',
-    date: 'Sep 2025 – Present',
-    description: [
-      "Build and train machine learning models supporting the team's ongoing applied AI/ML projects.",
-      'Collaborate in structured AI/ML training sessions to develop production-ready modeling workflows.',
-    ],
-    icon: <Briefcase size={18} />,
+    tone: 'emerald',
+    icon: <Briefcase size={15} />,
+    promotion: null,
+    summary:
+      'Built and trained machine learning models supporting applied AI/ML team projects and collaborated in structured sessions on production-ready workflows.',
   },
   {
-    id: 6,
-    type: 'work',
-    title: 'Market Research Analyst',
-    organization: 'Finlatics',
-    date: 'Mar 2026 – May 2026',
-    description: [
-      'Analyzed startup case studies to define target markets, evaluate competitive landscapes, and model user demographics.',
-      'Assessed market sizing and customer acquisition strategies to deliver data-backed insights for early-stage companies.',
-    ],
-    icon: <Briefcase size={18} />,
+    id: 'insider',
+    num: '03',
+    row: 'top',
+    colSpan: 'col-3-5',
+    date: 'Aug 2026 – Present',
+    shortDate: "Aug '26 – Now",
+    title: 'AI/ML Lead',
+    organization: 'SRM Insider Community',
+    tone: 'copper',
+    icon: <Sparkles size={15} />,
+    promotion: "Promoted from AI/ML Member (Apr – Aug '26)",
+    summary:
+      'Direct end-to-end applied ML projects across shared datasets and organize regular AI/ML workshops strengthening community engineering fundamentals.',
   },
   {
-    id: 7,
-    type: 'award',
-    title: 'Best Project & Best Team Lead',
-    organization: 'AI/ML Domain & Club Competitions',
-    date: 'Aug 2025 – Present',
-    description: [
-      "Won 'Best Project' for The Last CEO; individually awarded 'Best Team Lead' and '2nd Best Performer' across 30+ participants.",
-      'Maintained Rank #1 across all competition phases in the AI/ML domain.',
-    ],
-    icon: <Trophy size={18} />,
+    id: 'urop',
+    num: '04',
+    row: 'bottom',
+    colSpan: 'col-4-6',
+    date: 'Sep 2026 – Present',
+    shortDate: "Sep '26 – Now",
+    title: 'UROP Researcher',
+    organization: 'Dept. of Computational Intelligence, SRMIST',
+    tone: 'emerald',
+    icon: <Brain size={15} />,
+    promotion: null,
+    summary:
+      'Designing a privacy-preserving on-device Federated Learning & TinyML health companion under Dr. Vinston Raja R. for heat-wave and high-AQI early alerts.',
   },
   {
-    id: 8,
-    type: 'leadership',
-    title: 'Head, Shri Paryavaran (Environment) Club',
-    organization: 'The Shriram Millennium School, Faridabad',
-    date: 'Mar 2022 – Mar 2024',
-    description: [
-      'Elected Head for two consecutive years; youngest speaker at an ICSE panel on sustainability in schools.',
-      "Partnered with Saahas NGO to install the city's first campus e-waste bin and built a recycled butterfly garden with Swechha Organization.",
-    ],
-    icon: <Award size={18} />,
+    id: 'placfvs',
+    num: '05',
+    row: 'top',
+    colSpan: 'col-5-7',
+    date: 'Oct 2026 – Present',
+    shortDate: "Oct '26 – Now",
+    title: 'Corporate Member',
+    organization: "SRM Placfv's · Official Placement Team",
+    tone: 'emerald',
+    icon: <Building2 size={15} />,
+    promotion: null,
+    summary:
+      'Facilitate corporate relations, recruiter outreach, and campus placement drive coordination under the SRMIST Career Center.',
   },
 ];
 
+const NODE_POSITIONS = [16.67, 33.33, 50, 66.67, 83.33];
+
 const Experience = () => {
+  const [hoveredId, setHoveredId] = useState(null);
+
+  const activeIdx = hoveredId
+    ? EXPERIENCES.findIndex((e) => e.id === hoveredId)
+    : EXPERIENCES.length - 1;
+  const beamWidth = NODE_POSITIONS[activeIdx] ?? 83.33;
+
+  const renderCard = (exp) => {
+    const isHi = hoveredId === exp.id;
+    const isDim = hoveredId !== null && !isHi;
+
+    return (
+      <div
+        key={exp.id}
+        className={`wave-card-slot ${exp.row} ${exp.colSpan} ${isHi ? 'is-active' : ''} ${
+          isDim ? 'is-dim' : ''
+        }`}
+        onMouseEnter={() => setHoveredId(exp.id)}
+        onMouseLeave={() => setHoveredId(null)}
+      >
+        <div
+          className={`wave-stem ${exp.row} ${exp.tone} ${isHi ? 'is-active' : ''}`}
+          aria-hidden="true"
+        />
+
+        <Tilt3D
+          maxTilt={4}
+          glareColor={
+            exp.tone === 'copper'
+              ? 'rgba(217, 119, 54, 0.14)'
+              : 'rgba(16, 185, 129, 0.14)'
+          }
+          className={`slab wave-card ${exp.tone} ${exp.promotion ? 'has-promo' : ''} ${
+            isHi ? 'is-active' : ''
+          }`}
+        >
+          <div className="wave-card-inner">
+            <div className="wave-card-head">
+              <span className={`wave-date ${exp.tone}`}>{exp.shortDate}</span>
+              <span className={`wave-icon-chip ${exp.tone}`} aria-hidden="true">
+                {exp.icon}
+              </span>
+            </div>
+
+            <div className="wave-title-block">
+              <h3 className="wave-title">{exp.title}</h3>
+              <p className="wave-org">{exp.organization}</p>
+            </div>
+
+            {exp.promotion && (
+              <div className="wave-promo-pill">
+                <TrendingUp size={12} />
+                <span>{exp.promotion}</span>
+              </div>
+            )}
+
+            <p className="wave-summary">{exp.summary}</p>
+          </div>
+        </Tilt3D>
+      </div>
+    );
+  };
+
   return (
     <section id="experience" className="section experience-section">
-      <div className="section-header reveal-on-scroll">
-        <div>
-          <span className="section-kicker">05 / Trajectory</span>
-          <h2 className="section-heading">Experience &amp; Leadership</h2>
-        </div>
-        <p className="section-subtitle">
-          Applied AI leadership, academic research, corporate placement coordination, and campus initiatives.
+      {/* Consistent Editorial Topbar matching About, Tech Stack & Research */}
+      <div className="exp-topbar reveal-on-scroll">
+        <span className="section-kicker exp-kicker">05 — Experience &amp; Leadership</span>
+        <div className="exp-rule" aria-hidden="true" />
+        <span className="exp-topbar-hint">2022 ──→ Present · All milestones at a glance</span>
+      </div>
+
+      <div className="exp-heading-row reveal-on-scroll">
+        <h2 className="section-heading">Trajectory so far</h2>
+        <p className="exp-subhint">
+          Hover any milestone to trace the timeline — from sustainability leadership to AI/ML &amp; campus outreach
         </p>
       </div>
 
-      <div className="exp-timeline">
-        <div className="exp-rail" aria-hidden="true" />
-        {EXPERIENCES.map((exp, idx) => (
-          <div
-            key={exp.id}
-            className={`exp-item reveal-on-scroll ${idx % 2 === 0 ? 'left' : 'right'}`}
-          >
-            <div className={`exp-node ${exp.promotion ? 'promoted' : ''}`}>
-              {exp.icon}
-            </div>
+      {/* DESKTOP: 6-Column Alternating Horizontal Wave Timeline */}
+      <div className="wave-timeline-desktop reveal-on-scroll">
+        {/* TOP ROW: Cards 01, 03, 05 */}
+        <div className="wave-row wave-row-top">
+          {EXPERIENCES.filter((e) => e.row === 'top').map(renderCard)}
+        </div>
 
-            <Tilt3D
-              maxTilt={4}
-              className={`slab exp-card ${exp.promotion ? 'featured-promo' : ''}`}
-            >
-              <div className="exp-card-top">
-                <span className="exp-date">{exp.date}</span>
-              </div>
-              <h3 className="exp-title">{exp.title}</h3>
-              <h4 className="exp-org">{exp.organization}</h4>
+        {/* CENTRAL HORIZONTAL GLOWING AXIS WITH 5 ALIGNED NODES */}
+        <div className="wave-axis-band" aria-hidden="true">
+          <div className="wave-rail-track">
+            <div
+              className="wave-rail-fill"
+              style={{ width: `${beamWidth}%` }}
+            />
+          </div>
 
-              {exp.promotion && (
-                <div className="exp-promotion-pill">
-                  <TrendingUp size={14} />
-                  <span>{exp.promotion}</span>
+          <div className="wave-nodes-grid">
+            {EXPERIENCES.map((exp) => {
+              const isHi = hoveredId === exp.id;
+              return (
+                <button
+                  key={exp.id}
+                  type="button"
+                  tabIndex={-1}
+                  className={`wave-node-slot ${exp.colSpan}`}
+                  onMouseEnter={() => setHoveredId(exp.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                >
+                  <span
+                    className={`wave-node ${exp.tone} ${
+                      exp.promotion ? 'promoted' : ''
+                    } ${isHi ? 'is-active' : ''}`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* BOTTOM ROW: Cards 02, 04 */}
+        <div className="wave-row wave-row-bottom">
+          {EXPERIENCES.filter((e) => e.row === 'bottom').map(renderCard)}
+        </div>
+      </div>
+
+      {/* MOBILE / TABLET: Clean Chronological Single-Spine Fallback */}
+      <div className="wave-timeline-mobile reveal-on-scroll">
+        <div className="wave-mobile-rail" aria-hidden="true" />
+        {[...EXPERIENCES].reverse().map((exp) => (
+          <div key={exp.id} className="wave-mobile-item">
+            <span className={`wave-mobile-dot ${exp.tone} ${exp.promotion ? 'promoted' : ''}`} />
+            <div className={`slab wave-card ${exp.tone} ${exp.promotion ? 'has-promo' : ''}`}>
+              <div className="wave-card-inner">
+                <div className="wave-card-head">
+                  <span className={`wave-date ${exp.tone}`}>{exp.date}</span>
+                  <span className={`wave-icon-chip ${exp.tone}`} aria-hidden="true">
+                    {exp.icon}
+                  </span>
                 </div>
-              )}
-
-              <ul className="exp-bullets">
-                {exp.description.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
-                ))}
-              </ul>
-            </Tilt3D>
+                <div className="wave-title-block">
+                  <h3 className="wave-title">{exp.title}</h3>
+                  <p className="wave-org">{exp.organization}</p>
+                </div>
+                {exp.promotion && (
+                  <div className="wave-promo-pill">
+                    <TrendingUp size={12} />
+                    <span>{exp.promotion}</span>
+                  </div>
+                )}
+                <p className="wave-summary">{exp.summary}</p>
+              </div>
+            </div>
           </div>
         ))}
       </div>
