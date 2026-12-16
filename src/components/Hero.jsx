@@ -279,9 +279,10 @@ const Hero = ({ onNotify }) => {
             <h1 className="hero-name">Khanak Gupta</h1>
 
             <p className="hero-tagline">
-              Engineering <span className="tag-bright">explainable</span>,{' '}
-              <span className="tag-emerald">multimodal</span> &amp;{' '}
-              <span className="tag-copper">edge-resilient</span> AI systems.
+              Building <span className="tag-emerald">human-centric AI</span> you can{' '}
+              <span className="tag-bright">see through</span>,{' '}
+              <span className="tag-bright">rely on</span> &amp;{' '}
+              <span className="tag-copper">use every day</span>.
             </p>
 
             <p className="hero-bio">

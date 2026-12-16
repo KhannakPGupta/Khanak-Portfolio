@@ -8,9 +8,7 @@ const Footer = ({ onOpenPalette }) => {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-left">
-          <span className="footer-brand">
-            Khanak Gupta<span className="emerald">.</span>
-          </span>
+          <span className="footer-brand">Khanak Gupta</span>
           <span className="footer-meta">
             AI/ML Engineer &amp; Researcher · SRMIST Chennai
           </span>

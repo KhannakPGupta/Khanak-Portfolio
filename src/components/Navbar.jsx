@@ -46,13 +46,7 @@ const Navbar = ({ onOpenPalette }) => {
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="nav-inner">
         <a href="#hero" className="nav-brand">
-          <span className="nav-wordmark">
-            Khanak<span className="nav-dot">.</span>
-          </span>
-          <span className="nav-pill desktop-status">
-            <span className="status-dot" />
-            SRMIST &apos;29 · AI/ML Lead
-          </span>
+          <span className="nav-wordmark">Khanak</span>
         </a>
 
         <nav className="nav-links desktop-only" aria-label="Primary">
