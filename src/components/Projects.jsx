@@ -858,9 +858,6 @@ const Projects = forwardRef((_, ref) => {
         <div>
           <span className="section-kicker">03 — Interactive 3D Showcase</span>
           <h2 className="section-heading">Featured Projects</h2>
-          <p className="section-subtitle">
-            Drag the 3D ring to explore — click the front card to unfold its full interactive showcase.
-          </p>
         </div>
 
         <div className="projects-controls">

@@ -148,7 +148,6 @@ const Companion = ({ visible, onToggleVisible }) => {
           <X size={11} />
         </button>
         <p className="companion-note">{noteText}</p>
-        <span className="companion-more-hint">click to chat →</span>
       </div>
 
       {/* Large Sculptural Mascot Figurine */}

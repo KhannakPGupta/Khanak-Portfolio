@@ -55,7 +55,6 @@ const About = () => {
       <div className="about-topbar reveal-on-scroll">
         <span className="section-kicker about-kicker">01 — About</span>
         <div className="about-rule" aria-hidden="true" />
-        <span className="about-hint">hover keywords or cards</span>
       </div>
 
       <div className="about-split-grid">

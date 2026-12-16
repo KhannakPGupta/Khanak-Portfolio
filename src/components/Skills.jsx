@@ -416,9 +416,6 @@ const Skills = () => {
 
       <div className="skills-heading-row reveal-on-scroll">
         <h2 className="section-heading">What I know &amp; how it connects</h2>
-        <p className="skills-subhint">
-          Hover any tool card or node — or trace a shipped build across the constellation
-        </p>
       </div>
 
       {/* Symmetrical Side-by-Side Split: 2x2 Clean Pillar Cards + Separate Live Constellation */}
@@ -491,12 +488,7 @@ const Skills = () => {
           }`}
         >
           <div className="constellation-head">
-            <div>
-              <span className="constellation-kicker">How They Connect</span>
-              <p className="constellation-sub">
-                Live ecosystem map synced with your stack cards
-              </p>
-            </div>
+            <span className="constellation-kicker">How They Connect</span>
             <span className="constellation-badge">
               <i className="live-dot" aria-hidden="true" />
               Live sync

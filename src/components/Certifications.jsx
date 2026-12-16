@@ -238,16 +238,10 @@ const Certifications = () => {
           07 — Certifications &amp; Recognition
         </span>
         <div className="cert-rule" aria-hidden="true" />
-        <span className="cert-topbar-hint">
-          Toggle syllabus or inspect official signed documents
-        </span>
       </div>
 
       <div className="cert-heading-row reveal-on-scroll">
         <h2 className="section-heading">Verified credentials &amp; letters</h2>
-        <p className="cert-subhint">
-          Click either plaque to preview the official signed certificate or founder&apos;s letter of recommendation live
-        </p>
       </div>
 
       {/* Symmetrical 2-Column Interactive Metallic Credential Plaques */}

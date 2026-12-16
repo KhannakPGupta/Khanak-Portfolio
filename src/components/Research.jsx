@@ -632,7 +632,6 @@ const Research = () => {
       <div className="research-topbar reveal-on-scroll">
         <span className="section-kicker research-kicker">04 — Research (UROP)</span>
         <div className="research-rule" aria-hidden="true" />
-        <span className="research-topbar-hint">Drag the 3D human heart to orbit 360°</span>
       </div>
 
       {/* Main Spatial Composition: Floating 3D Anatomical Heart Left + Concise Brief Right */}
@@ -654,8 +653,6 @@ const Research = () => {
                   : '72 BPM · AQI 82 (BASELINE)'}
               </span>
             </div>
-
-            <span className="heart-orbit-hint">drag to orbit 360°</span>
           </div>
 
           <div className="heart-preset-bar" role="group" aria-label="Simulate cardiac strain">

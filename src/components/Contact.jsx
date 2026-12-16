@@ -126,7 +126,6 @@ const Contact = ({ onNotify }) => {
       <div className="contact-topbar reveal-on-scroll">
         <span className="section-kicker contact-kicker">09 — Let&apos;s Collaborate</span>
         <div className="contact-rule" aria-hidden="true" />
-        <span className="contact-topbar-hint">Tilt card · Flip to write a note</span>
       </div>
 
       <div className="contact-intro reveal-on-scroll">

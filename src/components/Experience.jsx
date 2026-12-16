@@ -161,14 +161,11 @@ const Experience = () => {
       <div className="exp-topbar reveal-on-scroll">
         <span className="section-kicker exp-kicker">05 — Experience &amp; Leadership</span>
         <div className="exp-rule" aria-hidden="true" />
-        <span className="exp-topbar-hint">2022 ──→ Present · All milestones at a glance</span>
+        <span className="exp-topbar-hint">2022 ──→ Present</span>
       </div>
 
       <div className="exp-heading-row reveal-on-scroll">
         <h2 className="section-heading">Trajectory so far</h2>
-        <p className="exp-subhint">
-          Hover any milestone to trace the timeline — from sustainability leadership to AI/ML &amp; campus outreach
-        </p>
       </div>
 
       {/* DESKTOP: 6-Column Alternating Horizontal Wave Timeline */}
