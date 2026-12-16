@@ -25,23 +25,32 @@
 
 .about-split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 2.75rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: stretch;
 }
 
 .about-left {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 0.15rem 0;
+}
+
+.about-left-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
 }
 
 .about-headline {
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 4.1vw, 3.35rem);
+  font-size: clamp(2.65rem, 4.1vw, 3.35rem);
   font-weight: 400;
   line-height: 1.06;
   letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--text-main);
 }
 
@@ -120,10 +129,12 @@
 .about-strips {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  justify-content: space-between;
+  gap: 0.8rem;
 }
 
 .about-strip {
+  flex: 1;
   border-radius: 16px;
   cursor: pointer;
   background: rgba(14, 19, 17, 0.82);
@@ -144,10 +155,12 @@
 }
 
 .about-strip-inner {
-  padding: 1.15rem 1.35rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
+  justify-content: center;
+  gap: 0.3rem;
 }
 
 .about-strip-top {
@@ -202,15 +215,15 @@
 
 .about-strip-title {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: 1.3rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--text-main);
 }
 
 .about-strip-body {
-  font-size: 0.85rem;
-  line-height: 1.58;
+  font-size: 0.84rem;
+  line-height: 1.54;
   color: var(--text-muted);
   transition: color 0.25s ease;
 }
@@ -223,6 +236,12 @@
   .about-split-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .about-left {
+    padding: 0;
+  }
+  .about-strip {
+    flex: none;
   }
   .about-hint {
     display: none;

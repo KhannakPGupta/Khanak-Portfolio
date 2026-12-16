@@ -61,18 +61,20 @@ const About = () => {
       <div className="about-split-grid">
         {/* LEFT: Punchy Headline + Interactive Keyword Lens + Concise Personal Footnote */}
         <div className="about-left reveal-on-scroll">
-          <h2 className="about-headline">
-            Curiosity got me into code.
-            <br />
-            <span className="about-headline-accent">Impact</span> keeps me building.
-          </h2>
+          <div className="about-left-copy">
+            <h2 className="about-headline">
+              Curiosity got me into code.
+              <br />
+              <span className="about-headline-accent">Impact</span> keeps me building.
+            </h2>
 
-          <p className="about-lens-copy">
-            I&apos;m most energized in the space between raw algorithms and the people who
-            actually live with them — crafting AI that stays {renderKeyword(ABOUT_PILLARS[0])},
-            feels {renderKeyword(ABOUT_PILLARS[1])}, and actually gets{' '}
-            {renderKeyword(ABOUT_PILLARS[2])} out of the notebook.
-          </p>
+            <p className="about-lens-copy">
+              I&apos;m most energized in the space between raw algorithms and the people who
+              actually live with them — crafting AI that stays {renderKeyword(ABOUT_PILLARS[0])},
+              feels {renderKeyword(ABOUT_PILLARS[1])}, and actually gets{' '}
+              {renderKeyword(ABOUT_PILLARS[2])} out of the notebook.
+            </p>
+          </div>
 
           <div className="about-footnote">
             <span>FARIDABAD → CHENNAI</span>
