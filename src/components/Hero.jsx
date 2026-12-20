@@ -34,7 +34,7 @@ const MARQUEE_ITEMS = [
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·';
 
-const Hero = ({ onNotify }) => {
+const Hero = ({ onNotify, onOpenResume }) => {
   const [greetIdx, setGreetIdx] = useState(0);
   const [displayGreet, setDisplayGreet] = useState(GREETINGS[0].text);
   const [tagIdx, setTagIdx] = useState(0);
@@ -299,6 +299,12 @@ const Hero = ({ onNotify }) => {
                 target="_blank"
                 rel="noreferrer"
                 className="hero-action-ghost"
+                onClick={(e) => {
+                  if (onOpenResume && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onOpenResume();
+                  }
+                }}
               >
                 Resume <Download size={13} />
               </a>

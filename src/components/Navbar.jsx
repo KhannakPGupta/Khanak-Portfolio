@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { name: 'Contact', href: '#contact' },
 ];
 
-const Navbar = ({ onOpenPalette }) => {
+const Navbar = ({ onOpenPalette, onOpenResume }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -43,6 +43,14 @@ const Navbar = ({ onOpenPalette }) => {
       observer.disconnect();
     };
   }, []);
+
+  const handleResumeClick = (e) => {
+    setMobileMenuOpen(false);
+    if (onOpenResume && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onOpenResume();
+    }
+  };
 
   return (
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
@@ -82,6 +90,7 @@ const Navbar = ({ onOpenPalette }) => {
             target="_blank"
             rel="noreferrer"
             className="btn btn-emerald nav-resume-btn"
+            onClick={handleResumeClick}
           >
             Resume <ArrowUpRight size={15} />
           </a>
@@ -123,7 +132,7 @@ const Navbar = ({ onOpenPalette }) => {
           target="_blank"
           rel="noreferrer"
           className="btn btn-emerald mobile-resume"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={handleResumeClick}
         >
           View Resume <ArrowUpRight size={15} />
         </a>

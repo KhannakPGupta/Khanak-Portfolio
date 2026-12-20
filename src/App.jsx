@@ -15,10 +15,12 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Companion from './components/Companion';
 import CommandPalette from './components/CommandPalette';
+import ResumeVault from './components/ResumeVault';
 import './App.css';
 
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [companionVisible, setCompanionVisible] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toastMsg, setToastMsg] = useState('');
@@ -96,10 +98,13 @@ function App() {
         aria-hidden="true"
       />
 
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <Navbar
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
       <main className="app-main">
-        <Hero onNotify={notify} />
+        <Hero onNotify={notify} onOpenResume={() => setResumeOpen(true)} />
         <About />
         <Skills />
         <Projects ref={projectsRef} />
@@ -108,7 +113,7 @@ function App() {
         <Education />
         <Certifications />
         <Community />
-        <Contact onNotify={notify} />
+        <Contact onNotify={notify} onOpenResume={() => setResumeOpen(true)} />
       </main>
 
       <Footer onOpenPalette={() => setPaletteOpen(true)} />
@@ -119,7 +124,15 @@ function App() {
         <CommandPalette
           onClose={() => setPaletteOpen(false)}
           onSelectProject={(idx) => projectsRef.current?.focusProject(idx)}
+          onOpenResume={() => setResumeOpen(true)}
           onToggleCompanion={toggleCompanion}
+          onNotify={notify}
+        />
+      )}
+
+      {resumeOpen && (
+        <ResumeVault
+          onClose={() => setResumeOpen(false)}
           onNotify={notify}
         />
       )}

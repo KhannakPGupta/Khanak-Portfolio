@@ -4,7 +4,7 @@ import './CommandPalette.css';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
 
-const CommandPalette = ({ onClose, onSelectProject, onToggleCompanion, onNotify }) => {
+const CommandPalette = ({ onClose, onSelectProject, onOpenResume, onToggleCompanion, onNotify }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -47,10 +47,13 @@ const CommandPalette = ({ onClose, onSelectProject, onToggleCompanion, onNotify 
         },
       },
       {
-        label: 'Open Latest Resume PDF',
-        tag: 'LINK',
+        label: 'Preview Latest Resume PDF',
+        tag: 'VAULT',
         icon: <ArrowUpRight size={14} />,
-        run: () => window.open(RESUME_URL, '_blank', 'noopener,noreferrer'),
+        run: () => {
+          if (onOpenResume) onOpenResume();
+          else window.open(RESUME_URL, '_blank', 'noopener,noreferrer');
+        },
       },
       {
         label: 'Show / Hide Mini-Khanak Companion',
@@ -59,7 +62,7 @@ const CommandPalette = ({ onClose, onSelectProject, onToggleCompanion, onNotify 
         run: () => onToggleCompanion?.(),
       },
     ],
-    [onSelectProject, onToggleCompanion, onNotify]
+    [onSelectProject, onOpenResume, onToggleCompanion, onNotify]
   );
 
   const q = query.trim().toLowerCase();

@@ -18,7 +18,7 @@ import './Contact.css';
 const RESUME_URL =
   'https://drive.google.com/file/d/1FBgLUM_3lZrcZMSfFUjD4E6Lwi_2G94o/view?usp=sharing';
 
-const Contact = ({ onNotify }) => {
+const Contact = ({ onNotify, onOpenResume }) => {
   const [flipped, setFlipped] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitState, setSubmitState] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
@@ -459,6 +459,12 @@ const Contact = ({ onNotify }) => {
             target="_blank"
             rel="noreferrer"
             className="bcard-social-pill accent"
+            onClick={(e) => {
+              if (onOpenResume && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onOpenResume();
+              }
+            }}
           >
             Resume PDF <ArrowUpRight size={13} />
           </a>
